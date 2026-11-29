@@ -83,7 +83,12 @@ const List<String> kInterests = [
 
 const List<String> kProjectTypes = ['Semester Project', 'FYP'];
 
-const List<String> kAvailability = ['Weekdays', 'Weekends', 'Evenings', 'Flexible'];
+const List<String> kAvailability = [
+  'Weekdays',
+  'Weekends',
+  'Evenings',
+  'Flexible',
+];
 
 const List<String> kRoles = [
   'Developer',
@@ -100,7 +105,12 @@ const Map<String, List<String>> kRoleSkills = {
   'Designer': ['UI/UX Design', 'Figma', 'Graphic Design'],
   'Tester': ['Manual Testing', 'Automation Testing'],
   'Report Writer': ['Technical Writing', 'Documentation', 'Project Management'],
-  'Data/ML Engineer': ['Python', 'Machine Learning', 'Deep Learning', 'Data Analysis'],
+  'Data/ML Engineer': [
+    'Python',
+    'Machine Learning',
+    'Deep Learning',
+    'Data Analysis',
+  ],
 };
 
 /// Default role responsibilities shown when a student views a project they joined.
@@ -147,4 +157,3 @@ const int kMaxExperienceLength = 400;
 const int kMaxProjectDescription = 500;
 const int kMaxRequestMessage = 200;
 const int kMaxTeamTitle = 60;
-

@@ -47,7 +47,12 @@ class MatchEngine {
   }
 
   /// Score a single candidate against me (and my active project/team if provided).
-  static MatchResult score(Profile me, Profile candidate, {Set<String>? needed, Team? activeTeam}) {
+  static MatchResult score(
+    Profile me,
+    Profile candidate, {
+    Set<String>? needed,
+    Team? activeTeam,
+  }) {
     needed ??= neededSkills(me, activeTeam);
     final reasons = <String>[];
     double total = 0;
@@ -58,17 +63,25 @@ class MatchEngine {
       matched = candidate.skills.where(needed.contains).toList();
       total += wSkill * matched.length / needed.length;
       if (matched.isNotEmpty) {
-        final targetLabel = activeTeam != null ? 'for "${activeTeam.title}"' : 'you need';
-        reasons.add('Has ${_plural(matched.length, 'skill')} $targetLabel: ${_list(matched)}');
+        final targetLabel = activeTeam != null
+            ? 'for "${activeTeam.title}"'
+            : 'you need';
+        reasons.add(
+          'Has ${_plural(matched.length, 'skill')} $targetLabel: ${_list(matched)}',
+        );
       }
     } else {
       final mine = me.skills.toSet();
-      final complementary = candidate.skills.where((s) => !mine.contains(s)).toList();
+      final complementary = candidate.skills
+          .where((s) => !mine.contains(s))
+          .toList();
       final counted = complementary.length > 4 ? 4 : complementary.length;
       total += wComplementary * counted / 4;
       matched = complementary;
       if (complementary.isNotEmpty) {
-        reasons.add('Brings ${_plural(complementary.length, 'skill')} you don\'t have: ${_list(complementary)}');
+        reasons.add(
+          'Brings ${_plural(complementary.length, 'skill')} you don\'t have: ${_list(complementary)}',
+        );
       }
     }
 
@@ -79,7 +92,9 @@ class MatchEngine {
     if (union.isNotEmpty) total += wInterests * inter.length / union.length;
     if (inter.isNotEmpty) {
       final list = candidate.interests.where(inter.contains).toList();
-      reasons.add('${_plural(inter.length, 'shared interest')}: ${_list(list)}');
+      reasons.add(
+        '${_plural(inter.length, 'shared interest')}: ${_list(list)}',
+      );
     }
 
     // 3) Project type (15) – uses active project's type if selected, else my profile's projectType
@@ -88,7 +103,9 @@ class MatchEngine {
         : me.projectType;
     if (targetType.isNotEmpty && targetType == candidate.projectType) {
       total += wProjectType;
-      reasons.add(targetType == 'FYP' ? 'Both doing an FYP' : 'Both doing a $targetType');
+      reasons.add(
+        targetType == 'FYP' ? 'Both doing an FYP' : 'Both doing a $targetType',
+      );
     }
 
     // 4) Availability (10)
@@ -111,24 +128,39 @@ class MatchEngine {
     }
 
     final s = total.round().clamp(0, 100);
-    return MatchResult(profile: candidate, score: s, reasons: reasons, matchedSkills: matched);
+    return MatchResult(
+      profile: candidate,
+      score: s,
+      reasons: reasons,
+      matchedSkills: matched,
+    );
   }
 
   /// Returns a reason string if availabilities overlap, else null.
   static String? availabilityOverlap(List<String> mine, List<String> theirs) {
     if (mine.isEmpty || theirs.isEmpty) return null;
-    final common = mine.where(theirs.contains).where((e) => e != 'Flexible').toList();
+    final common = mine
+        .where(theirs.contains)
+        .where((e) => e != 'Flexible')
+        .toList();
     if (common.isNotEmpty) return 'Both free on ${_list(common)}';
-    if (mine.contains('Flexible') && theirs.contains('Flexible')) return 'Both have flexible schedules';
+    if (mine.contains('Flexible') && theirs.contains('Flexible')) {
+      return 'Both have flexible schedules';
+    }
     if (theirs.contains('Flexible')) return 'Flexible schedule fits yours';
-    if (mine.contains('Flexible')) return 'Free on ${_list(theirs)} (you\'re flexible)';
+    if (mine.contains('Flexible')) {
+      return 'Free on ${_list(theirs)} (you\'re flexible)';
+    }
     return null;
   }
 
   /// Rank everyone except me and my team members, highest score first
   /// (ties broken by name for a stable order).
   static List<MatchResult> rank(Profile me, List<Profile> all, Team? team) {
-    final excluded = <String>{me.id, ...?team?.members.map((m) => m.profile.id)};
+    final excluded = <String>{
+      me.id,
+      ...?team?.members.map((m) => m.profile.id),
+    };
     final needed = neededSkills(me, team);
     final results = all
         .where((p) => !excluded.contains(p.id) && !p.isMe)
@@ -174,12 +206,16 @@ class MatchEngine {
     for (final m in team?.members ?? const <TeamMember>[]) {
       covered.addAll(m.profile.skills);
     }
-    final gap = neededSkills(me, team).where((s) => !covered.contains(s)).toList();
+    final gap = neededSkills(
+      me,
+      team,
+    ).where((s) => !covered.contains(s)).toList();
     gap.sort((a, b) => kSkills.indexOf(a).compareTo(kSkills.indexOf(b)));
     return gap;
   }
 
-  static String _plural(int n, String word) => '$n ${n == 1 ? word : '${word}s'}';
+  static String _plural(int n, String word) =>
+      '$n ${n == 1 ? word : '${word}s'}';
 
   static String _list(List<String> items) {
     if (items.length <= 3) return items.join(', ');

@@ -10,49 +10,50 @@ Profile _me({
   String type = 'FYP',
   List<String> avail = const ['Weekends'],
   int sem = 7,
-}) =>
-    Profile(
-      id: 'me',
-      name: 'Me',
-      department: 'Computer Science',
-      semester: sem,
-      projectType: type,
-      skills: List.of(skills),
-      skillsNeeded: List.of(needed),
-      interests: List.of(interests),
-      availability: List.of(avail),
-      isMe: true,
-    );
+}) => Profile(
+  id: 'me',
+  name: 'Me',
+  department: 'Computer Science',
+  semester: sem,
+  projectType: type,
+  skills: List.of(skills),
+  skillsNeeded: List.of(needed),
+  interests: List.of(interests),
+  availability: List.of(avail),
+  isMe: true,
+);
 
-Profile _c(String id, {
+Profile _c(
+  String id, {
   List<String> skills = const [],
   List<String> interests = const [],
   String type = 'Semester Project',
   List<String> avail = const ['Weekdays'],
   int sem = 4,
-}) =>
-    Profile(
-      id: id,
-      name: 'Cand $id',
-      department: 'Software Engineering',
-      semester: sem,
-      projectType: type,
-      skills: List.of(skills),
-      interests: List.of(interests),
-      availability: List.of(avail),
-    );
+}) => Profile(
+  id: id,
+  name: 'Cand $id',
+  department: 'Software Engineering',
+  semester: sem,
+  projectType: type,
+  skills: List.of(skills),
+  interests: List.of(interests),
+  availability: List.of(avail),
+);
 
 void main() {
   group('MatchEngine.score', () {
     test('perfect candidate scores 100 with all reasons', () {
       final r = MatchEngine.score(
         _me(),
-        _c('x',
-            skills: ['Figma', 'UI/UX Design'],
-            interests: ['AI', 'Mobile Apps'],
-            type: 'FYP',
-            avail: ['Weekends'],
-            sem: 7),
+        _c(
+          'x',
+          skills: ['Figma', 'UI/UX Design'],
+          interests: ['AI', 'Mobile Apps'],
+          type: 'FYP',
+          avail: ['Weekends'],
+          sem: 7,
+        ),
       );
       expect(r.score, 100);
       expect(r.matchedSkills, ['Figma', 'UI/UX Design']);
@@ -64,7 +65,10 @@ void main() {
     });
 
     test('no overlap gives only the minimum semester points', () {
-      final r = MatchEngine.score(_me(), _c('x', skills: ['Java'], interests: ['Gaming']));
+      final r = MatchEngine.score(
+        _me(),
+        _c('x', skills: ['Java'], interests: ['Gaming']),
+      );
       expect(r.score, 2);
       expect(r.reasons, isEmpty);
     });
@@ -81,7 +85,10 @@ void main() {
     });
 
     test('Flexible availability overlaps everything', () {
-      final r = MatchEngine.score(_me(avail: ['Weekdays']), _c('x', avail: ['Flexible']));
+      final r = MatchEngine.score(
+        _me(avail: ['Weekdays']),
+        _c('x', avail: ['Flexible']),
+      );
       expect(r.reasons, contains('Flexible schedule fits yours'));
     });
 
@@ -111,13 +118,24 @@ void main() {
       iAmOwner: true,
       members: [
         TeamMember(profile: _me(), role: 'Owner', isOwner: true),
-        TeamMember(profile: _c('mate', skills: ['Figma']), role: 'Designer'),
+        TeamMember(
+          profile: _c('mate', skills: ['Figma']),
+          role: 'Designer',
+        ),
       ],
     );
 
     test('needed skills include open-role skills', () {
       final n = MatchEngine.neededSkills(_me(), team);
-      expect(n, containsAll(['Figma', 'UI/UX Design', 'Manual Testing', 'Automation Testing']));
+      expect(
+        n,
+        containsAll([
+          'Figma',
+          'UI/UX Design',
+          'Manual Testing',
+          'Automation Testing',
+        ]),
+      );
     });
 
     test('rank excludes me and team members, sorted desc', () {
@@ -127,7 +145,10 @@ void main() {
         ...kSampleProfiles,
       ];
       final ranked = MatchEngine.rank(_me(), all, team);
-      expect(ranked.any((m) => m.profile.id == 'me' || m.profile.id == 'mate'), isFalse);
+      expect(
+        ranked.any((m) => m.profile.id == 'me' || m.profile.id == 'mate'),
+        isFalse,
+      );
       expect(ranked.length, kSampleProfiles.length);
       for (var i = 1; i < ranked.length; i++) {
         expect(ranked[i - 1].score >= ranked[i].score, isTrue);
@@ -137,7 +158,10 @@ void main() {
     test('skill gap = needed skills nobody on the team has', () {
       final gap = MatchEngine.skillGap(_me(), team);
       expect(gap, isNot(contains('Figma'))); // teammate has it
-      expect(gap, containsAll(['UI/UX Design', 'Manual Testing', 'Automation Testing']));
+      expect(
+        gap,
+        containsAll(['UI/UX Design', 'Manual Testing', 'Automation Testing']),
+      );
     });
 
     test('scores are spread across sample profiles', () {

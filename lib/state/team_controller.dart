@@ -34,7 +34,9 @@ class TeamController extends BaseController {
   String myRoleIn(Team t) {
     final myId = _profile.me?.id;
     return t.members
-            .where((m) => m.profile.isMe || (myId != null && m.profile.id == myId))
+            .where(
+              (m) => m.profile.isMe || (myId != null && m.profile.id == myId),
+            )
             .firstOrNull
             ?.role ??
         (t.iAmOwner ? 'Owner' : 'Member');
@@ -55,12 +57,16 @@ class TeamController extends BaseController {
     _uid = uid;
     final cachedMy = _cache.read(uid, CacheKeys.myTeams);
     if (cachedMy is List) {
-      myTeams = cachedMy.map((e) => Team.fromJson(Map<String, dynamic>.from(e as Map))).toList();
+      myTeams = cachedMy
+          .map((e) => Team.fromJson(Map<String, dynamic>.from(e as Map)))
+          .toList();
       team = myTeams.firstOrNull;
       state = myTeams.isEmpty ? LoadState.empty : LoadState.ready;
     } else if (_cache.has(uid, CacheKeys.team)) {
       final cached = _cache.read(uid, CacheKeys.team);
-      team = cached is Map ? Team.fromJson(Map<String, dynamic>.from(cached)) : null;
+      team = cached is Map
+          ? Team.fromJson(Map<String, dynamic>.from(cached))
+          : null;
       myTeams = team == null ? [] : [team!];
       state = team == null ? LoadState.empty : LoadState.ready;
     } else {
@@ -71,7 +77,9 @@ class TeamController extends BaseController {
 
     final cachedOpen = _cache.read(uid, CacheKeys.openTeams);
     if (cachedOpen is List) {
-      openTeams = cachedOpen.map((e) => Team.fromJson(Map<String, dynamic>.from(e as Map))).toList();
+      openTeams = cachedOpen
+          .map((e) => Team.fromJson(Map<String, dynamic>.from(e as Map)))
+          .toList();
     } else {
       openTeams = [];
     }
@@ -108,22 +116,36 @@ class TeamController extends BaseController {
       final prevActiveId = team?.id;
       myTeams = results[0];
       openTeams = results[1];
-      team = (prevActiveId != null
+      team =
+          (prevActiveId != null
               ? myTeams.where((t) => t.id == prevActiveId).firstOrNull
               : null) ??
           myTeams.firstOrNull;
       offline = false;
       error = null;
-      state = myTeams.isEmpty && openTeams.isEmpty ? LoadState.empty : LoadState.ready;
+      state = myTeams.isEmpty && openTeams.isEmpty
+          ? LoadState.empty
+          : LoadState.ready;
       await _cache.write(uid, CacheKeys.team, team?.toJson());
-      await _cache.write(uid, CacheKeys.myTeams, myTeams.map((t) => t.toJson()).toList());
-      await _cache.write(uid, CacheKeys.openTeams, openTeams.map((t) => t.toJson()).toList());
+      await _cache.write(
+        uid,
+        CacheKeys.myTeams,
+        myTeams.map((t) => t.toJson()).toList(),
+      );
+      await _cache.write(
+        uid,
+        CacheKeys.openTeams,
+        openTeams.map((t) => t.toJson()).toList(),
+      );
     } catch (e) {
       final err = friendlyError(e);
       error = err.message;
-      if (_cache.has(uid, CacheKeys.team) || _cache.has(uid, CacheKeys.myTeams)) {
+      if (_cache.has(uid, CacheKeys.team) ||
+          _cache.has(uid, CacheKeys.myTeams)) {
         offline = err.isNetwork;
-        state = myTeams.isEmpty && openTeams.isEmpty ? LoadState.empty : LoadState.ready;
+        state = myTeams.isEmpty && openTeams.isEmpty
+            ? LoadState.empty
+            : LoadState.ready;
       } else {
         state = LoadState.error;
       }
@@ -141,8 +163,11 @@ class TeamController extends BaseController {
     List<String> requiredSkills = const [],
     List<String> domainTags = const [],
   }) async {
-    final v = Validators.teamTitle(title) ??
-        (kProjectTypes.contains(projectType) ? null : 'Please select a project type') ??
+    final v =
+        Validators.teamTitle(title) ??
+        (kProjectTypes.contains(projectType)
+            ? null
+            : 'Please select a project type') ??
         (rolesNeeded.isEmpty && requiredSkills.isEmpty
             ? 'Pick at least one role or skill you need'
             : null);
@@ -180,8 +205,11 @@ class TeamController extends BaseController {
     required List<String> requiredSkills,
     required List<String> domainTags,
   }) async {
-    final v = Validators.teamTitle(title) ??
-        (kProjectTypes.contains(projectType) ? null : 'Please select a project type');
+    final v =
+        Validators.teamTitle(title) ??
+        (kProjectTypes.contains(projectType)
+            ? null
+            : 'Please select a project type');
     if (v != null) return v;
     return _mutate(() async {
       await _repo.updateTeam(

@@ -31,7 +31,11 @@ abstract class Repository {
   // ---- requests ----
   /// Requests I sent or received (cancelled ones excluded), newest first.
   Future<List<TeamRequest>> fetchRequests(String myProfileId);
-  Future<void> sendRequest(String toProfileId, String message, {String? teamId});
+  Future<void> sendRequest(
+    String toProfileId,
+    String message, {
+    String? teamId,
+  });
   Future<void> acceptRequest(String id);
   Future<void> rejectRequest(String id);
   Future<void> cancelRequest(String id);

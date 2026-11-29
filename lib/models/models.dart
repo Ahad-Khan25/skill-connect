@@ -5,8 +5,10 @@ enum LoadState { loading, ready, empty, error }
 
 enum RequestStatus { pending, accepted, rejected, cancelled }
 
-RequestStatus requestStatusFrom(String? s) => RequestStatus.values
-    .firstWhere((e) => e.name == s, orElse: () => RequestStatus.pending);
+RequestStatus requestStatusFrom(String? s) => RequestStatus.values.firstWhere(
+  (e) => e.name == s,
+  orElse: () => RequestStatus.pending,
+);
 
 List<String> _strList(dynamic v) =>
     v is List ? v.map((e) => e.toString()).toList() : <String>[];
@@ -46,14 +48,18 @@ class Profile {
     this.avatarUrl,
     this.isMe = false,
     this.email,
-  })  : skills = skills ?? [],
-        interests = interests ?? [],
-        skillsNeeded = skillsNeeded ?? [],
-        availability = availability ?? [];
+  }) : skills = skills ?? [],
+       interests = interests ?? [],
+       skillsNeeded = skillsNeeded ?? [],
+       availability = availability ?? [];
 
   /// Initials for avatar placeholders, e.g. "Ahad Khan" -> "AK".
   String get initials {
-    final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
+    final parts = name
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((p) => p.isNotEmpty)
+        .toList();
     if (parts.isEmpty) return '?';
     if (parts.length == 1) return parts.first[0].toUpperCase();
     return (parts.first[0] + parts.last[0]).toUpperCase();
@@ -76,25 +82,24 @@ class Profile {
     String? avatarUrl,
     bool? isMe,
     String? email,
-  }) =>
-      Profile(
-        id: id ?? this.id,
-        userId: userId ?? this.userId,
-        name: name ?? this.name,
-        university: university ?? this.university,
-        department: department ?? this.department,
-        projectType: projectType ?? this.projectType,
-        bio: bio ?? this.bio,
-        workExperience: workExperience ?? this.workExperience,
-        semester: semester ?? this.semester,
-        skills: List.of(skills ?? this.skills),
-        interests: List.of(interests ?? this.interests),
-        skillsNeeded: List.of(skillsNeeded ?? this.skillsNeeded),
-        availability: List.of(availability ?? this.availability),
-        avatarUrl: avatarUrl ?? this.avatarUrl,
-        isMe: isMe ?? this.isMe,
-        email: email ?? this.email,
-      );
+  }) => Profile(
+    id: id ?? this.id,
+    userId: userId ?? this.userId,
+    name: name ?? this.name,
+    university: university ?? this.university,
+    department: department ?? this.department,
+    projectType: projectType ?? this.projectType,
+    bio: bio ?? this.bio,
+    workExperience: workExperience ?? this.workExperience,
+    semester: semester ?? this.semester,
+    skills: List.of(skills ?? this.skills),
+    interests: List.of(interests ?? this.interests),
+    skillsNeeded: List.of(skillsNeeded ?? this.skillsNeeded),
+    availability: List.of(availability ?? this.availability),
+    avatarUrl: avatarUrl ?? this.avatarUrl,
+    isMe: isMe ?? this.isMe,
+    email: email ?? this.email,
+  );
 
   /// Accepts a Supabase `profiles` row (snake_case) or a cached map.
   factory Profile.fromJson(Map<String, dynamic> j, {String? myUserId}) {
@@ -115,45 +120,47 @@ class Profile {
       availability: _strList(j['availability']),
       avatarUrl: j['avatar_url'] as String?,
       email: j['email'] as String?,
-      isMe: myUserId != null ? (uid != null && uid == myUserId) : (j['is_me'] == true),
+      isMe: myUserId != null
+          ? (uid != null && uid == myUserId)
+          : (j['is_me'] == true),
     );
   }
 
   /// Full map (used for the local cache).
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'user_id': userId,
-        'name': name,
-        'university': university,
-        'department': department,
-        'semester': semester,
-        'project_type': projectType,
-        'bio': bio,
-        'work_experience': workExperience,
-        'skills': skills,
-        'interests': interests,
-        'skills_needed': skillsNeeded,
-        'availability': availability,
-        'avatar_url': avatarUrl,
-        'email': email,
-        'is_me': isMe,
-      };
+    'id': id,
+    'user_id': userId,
+    'name': name,
+    'university': university,
+    'department': department,
+    'semester': semester,
+    'project_type': projectType,
+    'bio': bio,
+    'work_experience': workExperience,
+    'skills': skills,
+    'interests': interests,
+    'skills_needed': skillsNeeded,
+    'availability': availability,
+    'avatar_url': avatarUrl,
+    'email': email,
+    'is_me': isMe,
+  };
 
   /// Columns written to Supabase on save.
   Map<String, dynamic> toDbRow() => {
-        'name': name.trim(),
-        'university': university,
-        'department': department,
-        'semester': semester,
-        'project_type': projectType,
-        'bio': bio.trim(),
-        'work_experience': workExperience.trim(),
-        'skills': skills,
-        'interests': interests,
-        'skills_needed': skillsNeeded,
-        'availability': availability,
-        'avatar_url': avatarUrl,
-      };
+    'name': name.trim(),
+    'university': university,
+    'department': department,
+    'semester': semester,
+    'project_type': projectType,
+    'bio': bio.trim(),
+    'work_experience': workExperience.trim(),
+    'skills': skills,
+    'interests': interests,
+    'skills_needed': skillsNeeded,
+    'availability': availability,
+    'avatar_url': avatarUrl,
+  };
 }
 
 class TeamRequest {
@@ -193,24 +200,28 @@ class TeamRequest {
       to: to,
       message: (j['message'] ?? '').toString(),
       status: requestStatusFrom(j['status'] as String?),
-      createdAt: DateTime.tryParse((j['created_at'] ?? '').toString())?.toLocal() ?? DateTime.now(),
-      isSent: myProfileId != null ? from.id == myProfileId : j['is_sent'] == true,
+      createdAt:
+          DateTime.tryParse((j['created_at'] ?? '').toString())?.toLocal() ??
+          DateTime.now(),
+      isSent: myProfileId != null
+          ? from.id == myProfileId
+          : j['is_sent'] == true,
       teamId: j['team_id'] as String?,
       teamTitle: j['team_title'] as String?,
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'from': from.toJson(),
-        'to': to.toJson(),
-        'message': message,
-        'status': status.name,
-        'created_at': createdAt.toUtc().toIso8601String(),
-        'is_sent': isSent,
-        'team_id': teamId,
-        'team_title': teamTitle,
-      };
+    'id': id,
+    'from': from.toJson(),
+    'to': to.toJson(),
+    'message': message,
+    'status': status.name,
+    'created_at': createdAt.toUtc().toIso8601String(),
+    'is_sent': isSent,
+    'team_id': teamId,
+    'team_title': teamTitle,
+  };
 }
 
 class TeamMember {
@@ -221,16 +232,16 @@ class TeamMember {
   TeamMember({required this.profile, required this.role, this.isOwner = false});
 
   factory TeamMember.fromJson(Map<String, dynamic> j) => TeamMember(
-        profile: Profile.fromJson(Map<String, dynamic>.from(j['profile'] as Map)),
-        role: (j['role'] ?? 'Member').toString(),
-        isOwner: j['is_owner'] == true,
-      );
+    profile: Profile.fromJson(Map<String, dynamic>.from(j['profile'] as Map)),
+    role: (j['role'] ?? 'Member').toString(),
+    isOwner: j['is_owner'] == true,
+  );
 
   Map<String, dynamic> toJson() => {
-        'profile': profile.toJson(),
-        'role': role,
-        'is_owner': isOwner,
-      };
+    'profile': profile.toJson(),
+    'role': role,
+    'is_owner': isOwner,
+  };
 }
 
 class Team {
@@ -254,38 +265,39 @@ class Team {
     List<String>? domainTags,
     required this.members,
     required this.iAmOwner,
-  })  : requiredSkills = requiredSkills ?? [],
-        domainTags = domainTags ?? [];
+  }) : requiredSkills = requiredSkills ?? [],
+       domainTags = domainTags ?? [];
 
   TeamMember? get owner => members.where((m) => m.isOwner).firstOrNull;
 
-  bool hasMember(String profileId) => members.any((m) => m.profile.id == profileId);
+  bool hasMember(String profileId) =>
+      members.any((m) => m.profile.id == profileId);
 
   factory Team.fromJson(Map<String, dynamic> j) => Team(
-        id: j['id'].toString(),
-        title: (j['title'] ?? '').toString(),
-        description: (j['description'] ?? '').toString(),
-        projectType: (j['project_type'] ?? '').toString(),
-        openRoles: _strList(j['open_roles']),
-        requiredSkills: _strList(j['required_skills']),
-        domainTags: _strList(j['domain_tags']),
-        members: (j['members'] as List? ?? [])
-            .map((m) => TeamMember.fromJson(Map<String, dynamic>.from(m as Map)))
-            .toList(),
-        iAmOwner: j['i_am_owner'] == true,
-      );
+    id: j['id'].toString(),
+    title: (j['title'] ?? '').toString(),
+    description: (j['description'] ?? '').toString(),
+    projectType: (j['project_type'] ?? '').toString(),
+    openRoles: _strList(j['open_roles']),
+    requiredSkills: _strList(j['required_skills']),
+    domainTags: _strList(j['domain_tags']),
+    members: (j['members'] as List? ?? [])
+        .map((m) => TeamMember.fromJson(Map<String, dynamic>.from(m as Map)))
+        .toList(),
+    iAmOwner: j['i_am_owner'] == true,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'title': title,
-        'description': description,
-        'project_type': projectType,
-        'open_roles': openRoles,
-        'required_skills': requiredSkills,
-        'domain_tags': domainTags,
-        'members': members.map((m) => m.toJson()).toList(),
-        'i_am_owner': iAmOwner,
-      };
+    'id': id,
+    'title': title,
+    'description': description,
+    'project_type': projectType,
+    'open_roles': openRoles,
+    'required_skills': requiredSkills,
+    'domain_tags': domainTags,
+    'members': members.map((m) => m.toJson()).toList(),
+    'i_am_owner': iAmOwner,
+  };
 }
 
 class MatchResult {
@@ -331,8 +343,13 @@ class DiscoverFilters {
       skill != null ||
       projectType != null;
 
-  int get activeCount =>
-      [university, department, semester, skill, projectType].where((e) => e != null).length;
+  int get activeCount => [
+    university,
+    department,
+    semester,
+    skill,
+    projectType,
+  ].where((e) => e != null).length;
 
   /// Use [clearX] flags to set a field back to null.
   DiscoverFilters copyWith({
@@ -346,14 +363,13 @@ class DiscoverFilters {
     bool clearSemester = false,
     bool clearSkill = false,
     bool clearProjectType = false,
-  }) =>
-      DiscoverFilters(
-        university: clearUniversity ? null : (university ?? this.university),
-        department: clearDepartment ? null : (department ?? this.department),
-        semester: clearSemester ? null : (semester ?? this.semester),
-        skill: clearSkill ? null : (skill ?? this.skill),
-        projectType: clearProjectType ? null : (projectType ?? this.projectType),
-      );
+  }) => DiscoverFilters(
+    university: clearUniversity ? null : (university ?? this.university),
+    department: clearDepartment ? null : (department ?? this.department),
+    semester: clearSemester ? null : (semester ?? this.semester),
+    skill: clearSkill ? null : (skill ?? this.skill),
+    projectType: clearProjectType ? null : (projectType ?? this.projectType),
+  );
 }
 
 enum SortOption { bestMatch, name, semester }

@@ -18,7 +18,10 @@ Future<void> main() async {
     repo = FakeRepository();
   } else {
     // Restores the persisted session (if any) before the first frame.
-    await Supabase.initialize(url: kSupabaseUrl, publishableKey: kSupabaseAnonKey);
+    await Supabase.initialize(
+      url: kSupabaseUrl,
+      publishableKey: kSupabaseAnonKey,
+    );
     repo = SupabaseRepository();
   }
   final cache = await CacheStore.create();

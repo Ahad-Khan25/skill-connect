@@ -39,7 +39,9 @@ class DiscoverController extends BaseController {
     _uid = uid;
     final cached = _cache.read(uid, CacheKeys.profiles);
     if (cached is List) {
-      all = cached.map((e) => Profile.fromJson(Map<String, dynamic>.from(e as Map))).toList();
+      all = cached
+          .map((e) => Profile.fromJson(Map<String, dynamic>.from(e as Map)))
+          .toList();
       dataState = LoadState.ready;
     } else {
       all = [];
@@ -64,7 +66,11 @@ class DiscoverController extends BaseController {
       offline = false;
       error = null;
       dataState = LoadState.ready;
-      await _cache.write(uid, CacheKeys.profiles, list.map((p) => p.toJson()).toList());
+      await _cache.write(
+        uid,
+        CacheKeys.profiles,
+        list.map((p) => p.toJson()).toList(),
+      );
     } catch (e) {
       final err = friendlyError(e);
       error = err.message;
@@ -125,7 +131,12 @@ class DiscoverController extends BaseController {
         final needed = MatchEngine.neededSkills(me, activeTeam);
         final scores = {
           for (final p in list)
-            p.id: MatchEngine.score(me, p, needed: needed, activeTeam: activeTeam).score
+            p.id: MatchEngine.score(
+              me,
+              p,
+              needed: needed,
+              activeTeam: activeTeam,
+            ).score,
         };
         list.sort((a, b) {
           final c = scores[b.id]!.compareTo(scores[a.id]!);
@@ -137,7 +148,9 @@ class DiscoverController extends BaseController {
           return c != 0 ? c : a.name.compareTo(b.name);
         });
       default:
-        list.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+        list.sort(
+          (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
+        );
     }
     results = list;
     state = switch (dataState) {
