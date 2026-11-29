@@ -148,63 +148,78 @@ class AppPalette {
       AppPalette(Theme.of(context).brightness == Brightness.dark);
 
   Color get primary => isDark ? AppTokens.darkPrimary : AppTokens.lightPrimary;
-  Color get primaryDeep => isDark ? AppTokens.darkPrimaryDeep : AppTokens.lightPrimaryDeep;
-  Color get onPrimary => isDark ? AppTokens.darkOnPrimary : AppTokens.lightOnPrimary;
-  Color get primaryTint => isDark ? AppTokens.darkPrimaryTint : AppTokens.lightPrimaryTint;
-  Color get onPrimaryTint => isDark ? AppTokens.darkOnPrimaryTint : AppTokens.lightOnPrimaryTint;
+  Color get primaryDeep =>
+      isDark ? AppTokens.darkPrimaryDeep : AppTokens.lightPrimaryDeep;
+  Color get onPrimary =>
+      isDark ? AppTokens.darkOnPrimary : AppTokens.lightOnPrimary;
+  Color get primaryTint =>
+      isDark ? AppTokens.darkPrimaryTint : AppTokens.lightPrimaryTint;
+  Color get onPrimaryTint =>
+      isDark ? AppTokens.darkOnPrimaryTint : AppTokens.lightOnPrimaryTint;
 
   Color get bgStart => isDark ? AppTokens.darkBgStart : AppTokens.lightBgStart;
   Color get bgEnd => isDark ? AppTokens.darkBgEnd : AppTokens.lightBgEnd;
 
   Color get surface => isDark ? AppTokens.darkSurface : AppTokens.lightSurface;
-  Color get surfaceSubtle => isDark ? AppTokens.darkSurfaceSubtle : AppTokens.lightSurfaceSubtle;
-  Color get onSurface => isDark ? AppTokens.darkOnSurface : AppTokens.lightOnSurface;
-  Color get onSurfaceSecondary =>
-      isDark ? AppTokens.darkOnSurfaceSecondary : AppTokens.lightOnSurfaceSecondary;
+  Color get surfaceSubtle =>
+      isDark ? AppTokens.darkSurfaceSubtle : AppTokens.lightSurfaceSubtle;
+  Color get onSurface =>
+      isDark ? AppTokens.darkOnSurface : AppTokens.lightOnSurface;
+  Color get onSurfaceSecondary => isDark
+      ? AppTokens.darkOnSurfaceSecondary
+      : AppTokens.lightOnSurfaceSecondary;
 
   Color get border => isDark ? AppTokens.darkBorder : AppTokens.lightBorder;
   Color get iconBtn => isDark ? AppTokens.darkIconBtn : AppTokens.lightIconBtn;
 
-  Color get successTint => isDark ? AppTokens.darkSuccessTint : AppTokens.lightSuccessTint;
-  Color get onSuccessTint => isDark ? AppTokens.darkOnSuccessTint : AppTokens.lightOnSuccessTint;
+  Color get successTint =>
+      isDark ? AppTokens.darkSuccessTint : AppTokens.lightSuccessTint;
+  Color get onSuccessTint =>
+      isDark ? AppTokens.darkOnSuccessTint : AppTokens.lightOnSuccessTint;
 
-  Color get warningTint => isDark ? AppTokens.darkWarningTint : AppTokens.lightWarningTint;
-  Color get onWarningTint => isDark ? AppTokens.darkOnWarningTint : AppTokens.lightOnWarningTint;
+  Color get warningTint =>
+      isDark ? AppTokens.darkWarningTint : AppTokens.lightWarningTint;
+  Color get onWarningTint =>
+      isDark ? AppTokens.darkOnWarningTint : AppTokens.lightOnWarningTint;
 
-  Color get errorTint => isDark ? AppTokens.darkErrorTint : AppTokens.lightErrorTint;
-  Color get onErrorTint => isDark ? AppTokens.darkOnErrorTint : AppTokens.lightOnErrorTint;
+  Color get errorTint =>
+      isDark ? AppTokens.darkErrorTint : AppTokens.lightErrorTint;
+  Color get onErrorTint =>
+      isDark ? AppTokens.darkOnErrorTint : AppTokens.lightOnErrorTint;
 
-  Color get neutralTint => isDark ? AppTokens.darkNeutralTint : AppTokens.lightNeutralTint;
-  Color get onNeutralTint => isDark ? AppTokens.darkOnNeutralTint : AppTokens.lightOnNeutralTint;
+  Color get neutralTint =>
+      isDark ? AppTokens.darkNeutralTint : AppTokens.lightNeutralTint;
+  Color get onNeutralTint =>
+      isDark ? AppTokens.darkOnNeutralTint : AppTokens.lightOnNeutralTint;
 
   LinearGradient get backgroundGradient => LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [bgStart, bgEnd],
-      );
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [bgStart, bgEnd],
+  );
 
   /// Signature Lavender Hero gradient matching the photo's "Spatial Aptitude" card.
   LinearGradient get heroGradient => LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: isDark
-            ? const [Color(0xFF38304F), Color(0xFF28223A)]
-            : const [Color(0xFFC9C0DC), Color(0xFFDAD3E8)],
-      );
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: isDark
+        ? const [Color(0xFF38304F), Color(0xFF28223A)]
+        : const [Color(0xFFC9C0DC), Color(0xFFDAD3E8)],
+  );
 
   Color get onHero => isDark ? Colors.white : AppTokens.jetBlack;
   Color get onHeroSecondary =>
       isDark ? Colors.white.withValues(alpha: 0.78) : const Color(0xFF4A4656);
 
   List<BoxShadow> get cardShadow => [
-        BoxShadow(
-          color: isDark
-              ? Colors.black.withValues(alpha: 0.25)
-              : const Color(0xFF16151A).withValues(alpha: 0.05),
-          blurRadius: 20,
-          offset: const Offset(0, 8),
-        ),
-      ];
+    BoxShadow(
+      color: isDark
+          ? Colors.black.withValues(alpha: 0.25)
+          : const Color(0xFF16151A).withValues(alpha: 0.05),
+      blurRadius: 20,
+      offset: const Offset(0, 8),
+    ),
+  ];
 }
 
 class AppTheme {
@@ -270,9 +285,15 @@ class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: p.isDark ? p.surfaceSubtle : Colors.white,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 13,
+        ),
         labelStyle: TextStyle(color: p.onSurfaceSecondary, fontSize: 13.5),
-        hintStyle: TextStyle(color: p.onSurfaceSecondary.withValues(alpha: 0.75), fontSize: 13.5),
+        hintStyle: TextStyle(
+          color: p.onSurfaceSecondary.withValues(alpha: 0.75),
+          fontSize: 13.5,
+        ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(999),
           borderSide: BorderSide(color: p.border),
@@ -287,13 +308,13 @@ class AppTheme {
         ),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: p.isDark ? p.neutralTint : Colors.white.withValues(alpha: 0.78),
+        backgroundColor: p.isDark
+            ? p.neutralTint
+            : Colors.white.withValues(alpha: 0.78),
         selectedColor: AppTokens.jetBlack,
         checkmarkColor: Colors.white,
         side: BorderSide(color: p.border),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(999),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
         secondaryLabelStyle: const TextStyle(
           color: Colors.white,
           fontSize: 12,
@@ -314,13 +335,19 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(999),
           ),
-          textStyle: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, letterSpacing: 0.1),
+          textStyle: const TextStyle(
+            fontSize: 13.5,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 0.1,
+          ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: p.onSurface,
-          backgroundColor: p.isDark ? Colors.transparent : Colors.white.withValues(alpha: 0.6),
+          backgroundColor: p.isDark
+              ? Colors.transparent
+              : Colors.white.withValues(alpha: 0.6),
           side: BorderSide(color: p.onSurface.withValues(alpha: 0.25)),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
           shape: RoundedRectangleBorder(
@@ -331,7 +358,9 @@ class AppTheme {
       ),
       navigationBarTheme: NavigationBarThemeData(
         height: 68,
-        backgroundColor: p.isDark ? p.surface : Colors.white.withValues(alpha: 0.92),
+        backgroundColor: p.isDark
+            ? p.surface
+            : Colors.white.withValues(alpha: 0.92),
         surfaceTintColor: Colors.transparent,
         indicatorColor: AppTokens.jetBlack,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
@@ -369,9 +398,7 @@ class AppTheme {
         backgroundColor: AppTokens.jetBlack,
         contentTextStyle: const TextStyle(color: Colors.white, fontSize: 13.5),
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(999),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(999)),
       ),
     );
   }
@@ -389,9 +416,7 @@ class TeamUpLogo extends StatelessWidget {
     return SizedBox(
       width: size,
       height: size,
-      child: const CustomPaint(
-        painter: _SkillConnectConstellationPainter(),
-      ),
+      child: const CustomPaint(painter: _SkillConnectConstellationPainter()),
     );
   }
 }
@@ -413,7 +438,9 @@ class SkillConnectWordmark extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = AppPalette.of(context);
     final skillColor = forceDarkCanvas ? Colors.white : p.onSurface;
-    final subColor = forceDarkCanvas ? const Color(0xFF9E9BB0) : p.onSurfaceSecondary;
+    final subColor = forceDarkCanvas
+        ? const Color(0xFF9E9BB0)
+        : p.onSurfaceSecondary;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -426,8 +453,14 @@ class SkillConnectWordmark extends StatelessWidget {
               height: 1.15,
             ),
             children: [
-              TextSpan(text: 'Skill', style: TextStyle(color: skillColor)),
-              const TextSpan(text: 'Connect', style: TextStyle(color: Color(0xFF635BFF))),
+              TextSpan(
+                text: 'Skill',
+                style: TextStyle(color: skillColor),
+              ),
+              const TextSpan(
+                text: 'Connect',
+                style: TextStyle(color: Color(0xFF635BFF)),
+              ),
             ],
           ),
         ),
@@ -516,7 +549,8 @@ class _SkillConnectConstellationPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _SkillConnectConstellationPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _SkillConnectConstellationPainter oldDelegate) =>
+      false;
 }
 
 /// Collaborative Team Illustration from Image 2 (isometric glowing ring of students
@@ -530,9 +564,7 @@ class SkillConnectHeroIllustration extends StatelessWidget {
     return SizedBox(
       height: height,
       width: height * 1.25,
-      child: CustomPaint(
-        painter: _HeroCollaborationPainter(),
-      ),
+      child: CustomPaint(painter: _HeroCollaborationPainter()),
     );
   }
 }
@@ -546,7 +578,11 @@ class _HeroCollaborationPainter extends CustomPainter {
     final ry = size.height * 0.28;
 
     // 1. Glowing isometric collaboration orbit rings
-    final orbitRect = Rect.fromCenter(center: Offset(cx, cy + 10), width: rx * 2.1, height: ry * 1.9);
+    final orbitRect = Rect.fromCenter(
+      center: Offset(cx, cy + 10),
+      width: rx * 2.1,
+      height: ry * 1.9,
+    );
     final glowOrbit = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3
@@ -584,36 +620,83 @@ class _HeroCollaborationPainter extends CustomPainter {
     );
 
     // 3. Floating chat bubbles (mint green & gold)
-    _drawChatBubble(canvas, Offset(cx - 24, cy - ry * 1.25), const Color(0xFF6EE7B7));
-    _drawChatBubble(canvas, Offset(cx + 22, cy - ry * 1.05), const Color(0xFFFBBF24));
+    _drawChatBubble(
+      canvas,
+      Offset(cx - 24, cy - ry * 1.25),
+      const Color(0xFF6EE7B7),
+    );
+    _drawChatBubble(
+      canvas,
+      Offset(cx + 22, cy - ry * 1.05),
+      const Color(0xFFFBBF24),
+    );
 
     // 4. Five team members collaborating around the ring
-    _drawTeammateNode(canvas, Offset(cx - rx * 0.55, cy - ry * 0.35), const Color(0xFF7C69FF), hasLaptop: false);
-    _drawTeammateNode(canvas, Offset(cx + rx * 0.58, cy - ry * 0.32), const Color(0xFFF59E0B), hasLaptop: false);
-    _drawTeammateNode(canvas, Offset(cx + 4, cy + 2), const Color(0xFFA78BFA), hasLaptop: false);
-    _drawTeammateNode(canvas, Offset(cx - rx * 0.52, cy + ry * 0.55), const Color(0xFF635BFF), hasLaptop: true);
-    _drawTeammateNode(canvas, Offset(cx + rx * 0.50, cy + ry * 0.55), const Color(0xFF34D399), hasLaptop: true);
+    _drawTeammateNode(
+      canvas,
+      Offset(cx - rx * 0.55, cy - ry * 0.35),
+      const Color(0xFF7C69FF),
+      hasLaptop: false,
+    );
+    _drawTeammateNode(
+      canvas,
+      Offset(cx + rx * 0.58, cy - ry * 0.32),
+      const Color(0xFFF59E0B),
+      hasLaptop: false,
+    );
+    _drawTeammateNode(
+      canvas,
+      Offset(cx + 4, cy + 2),
+      const Color(0xFFA78BFA),
+      hasLaptop: false,
+    );
+    _drawTeammateNode(
+      canvas,
+      Offset(cx - rx * 0.52, cy + ry * 0.55),
+      const Color(0xFF635BFF),
+      hasLaptop: true,
+    );
+    _drawTeammateNode(
+      canvas,
+      Offset(cx + rx * 0.50, cy + ry * 0.55),
+      const Color(0xFF34D399),
+      hasLaptop: true,
+    );
 
     // 5. Golden puzzle pieces at bottom center
     final puzzlePaint1 = Paint()..color = const Color(0xFFF7BE32);
     final puzzlePaint2 = Paint()..color = const Color(0xFF635BFF);
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromCenter(center: Offset(cx + 10, cy + ry * 0.95), width: 16, height: 11),
+        Rect.fromCenter(
+          center: Offset(cx + 10, cy + ry * 0.95),
+          width: 16,
+          height: 11,
+        ),
         const Radius.circular(3),
       ),
       puzzlePaint1,
     );
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromCenter(center: Offset(cx - 8, cy + ry * 1.02), width: 16, height: 11),
+        Rect.fromCenter(
+          center: Offset(cx - 8, cy + ry * 1.02),
+          width: 16,
+          height: 11,
+        ),
         const Radius.circular(3),
       ),
       puzzlePaint2,
     );
   }
 
-  void _drawFloatingScreen(Canvas canvas, Offset topLeft, Size s, Color bg, Color line) {
+  void _drawFloatingScreen(
+    Canvas canvas,
+    Offset topLeft,
+    Size s,
+    Color bg,
+    Color line,
+  ) {
     final rect = RRect.fromRectAndRadius(
       Rect.fromLTWH(topLeft.dx, topLeft.dy, s.width, s.height),
       const Radius.circular(6),
@@ -630,9 +713,21 @@ class _HeroCollaborationPainter extends CustomPainter {
       ..strokeWidth = 2
       ..strokeCap = StrokeCap.round
       ..color = line;
-    canvas.drawLine(Offset(topLeft.dx + 8, topLeft.dy + 10), Offset(topLeft.dx + s.width - 12, topLeft.dy + 10), lp);
-    canvas.drawLine(Offset(topLeft.dx + 8, topLeft.dy + 17), Offset(topLeft.dx + s.width - 18, topLeft.dy + 17), lp);
-    canvas.drawLine(Offset(topLeft.dx + 8, topLeft.dy + 24), Offset(topLeft.dx + s.width - 8, topLeft.dy + 24), lp);
+    canvas.drawLine(
+      Offset(topLeft.dx + 8, topLeft.dy + 10),
+      Offset(topLeft.dx + s.width - 12, topLeft.dy + 10),
+      lp,
+    );
+    canvas.drawLine(
+      Offset(topLeft.dx + 8, topLeft.dy + 17),
+      Offset(topLeft.dx + s.width - 18, topLeft.dy + 17),
+      lp,
+    );
+    canvas.drawLine(
+      Offset(topLeft.dx + 8, topLeft.dy + 24),
+      Offset(topLeft.dx + s.width - 8, topLeft.dy + 24),
+      lp,
+    );
   }
 
   void _drawChatBubble(Canvas canvas, Offset center, Color color) {
@@ -645,20 +740,41 @@ class _HeroCollaborationPainter extends CustomPainter {
       ..strokeWidth = 1.8
       ..strokeCap = StrokeCap.round
       ..color = const Color(0xFF16151A).withValues(alpha: 0.65);
-    canvas.drawLine(Offset(center.dx - 7, center.dy - 2), Offset(center.dx + 7, center.dy - 2), lineP);
-    canvas.drawLine(Offset(center.dx - 7, center.dy + 3), Offset(center.dx + 3, center.dy + 3), lineP);
+    canvas.drawLine(
+      Offset(center.dx - 7, center.dy - 2),
+      Offset(center.dx + 7, center.dy - 2),
+      lineP,
+    );
+    canvas.drawLine(
+      Offset(center.dx - 7, center.dy + 3),
+      Offset(center.dx + 3, center.dy + 3),
+      lineP,
+    );
   }
 
-  void _drawTeammateNode(Canvas canvas, Offset pos, Color shirtColor, {required bool hasLaptop}) {
+  void _drawTeammateNode(
+    Canvas canvas,
+    Offset pos,
+    Color shirtColor, {
+    required bool hasLaptop,
+  }) {
     // Glowing platform disc
     canvas.drawOval(
-      Rect.fromCenter(center: Offset(pos.dx, pos.dy + 16), width: 34, height: 12),
+      Rect.fromCenter(
+        center: Offset(pos.dx, pos.dy + 16),
+        width: 34,
+        height: 12,
+      ),
       Paint()..color = shirtColor.withValues(alpha: 0.30),
     );
     // Torso
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromCenter(center: Offset(pos.dx, pos.dy + 5), width: 20, height: 18),
+        Rect.fromCenter(
+          center: Offset(pos.dx, pos.dy + 5),
+          width: 20,
+          height: 18,
+        ),
         const Radius.circular(7),
       ),
       Paint()..color = shirtColor,
@@ -679,7 +795,11 @@ class _HeroCollaborationPainter extends CustomPainter {
     );
     if (hasLaptop) {
       final lapRect = RRect.fromRectAndRadius(
-        Rect.fromCenter(center: Offset(pos.dx + (pos.dx < 100 ? 13 : -13), pos.dy + 2), width: 18, height: 13),
+        Rect.fromCenter(
+          center: Offset(pos.dx + (pos.dx < 100 ? 13 : -13), pos.dy + 2),
+          width: 18,
+          height: 13,
+        ),
         const Radius.circular(3),
       );
       canvas.drawRRect(lapRect, Paint()..color = Colors.white);
@@ -757,7 +877,9 @@ class MatchScoreRing extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       decoration: BoxDecoration(
-        color: p.isDark ? Colors.black.withValues(alpha: 0.25) : Colors.white.withValues(alpha: 0.78),
+        color: p.isDark
+            ? Colors.black.withValues(alpha: 0.25)
+            : Colors.white.withValues(alpha: 0.78),
         borderRadius: BorderRadius.circular(18),
       ),
       child: Column(

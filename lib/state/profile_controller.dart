@@ -123,8 +123,12 @@ class ProfileController extends BaseController {
   /// Returns the first validation problem, or null.
   static String? validate(Profile p) {
     return Validators.name(p.name) ??
-        (kDepartments.contains(p.department) ? null : 'Please select your department') ??
-        (kSemesters.contains(p.semester) ? null : 'Please select your semester') ??
+        (kDepartments.contains(p.department)
+            ? null
+            : 'Please select your department') ??
+        (kSemesters.contains(p.semester)
+            ? null
+            : 'Please select your semester') ??
         (p.skills.isEmpty ? 'Please pick at least one skill' : null) ??
         (p.interests.isEmpty ? 'Please pick at least one interest' : null) ??
         (p.availability.isEmpty ? 'Please select your availability' : null) ??

@@ -18,6 +18,9 @@ const String kSupabaseAnonKey = String.fromEnvironment(
 );
 
 /// Force fake mode even if a key is present: --dart-define=FAKE_BACKEND=true
-const bool kForceFake = bool.fromEnvironment('FAKE_BACKEND', defaultValue: false);
+const bool kForceFake = bool.fromEnvironment(
+  'FAKE_BACKEND',
+  defaultValue: false,
+);
 
 bool get kUseFakeBackend => kForceFake || kSupabaseAnonKey.isEmpty;

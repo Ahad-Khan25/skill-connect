@@ -35,7 +35,9 @@ class _AppRootState extends State<AppRoot> {
 
   void _toggleTheme() {
     setState(() {
-      _themeMode = _themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+      _themeMode = _themeMode == ThemeMode.dark
+          ? ThemeMode.light
+          : ThemeMode.dark;
     });
   }
 
@@ -47,10 +49,7 @@ class _AppRootState extends State<AppRoot> {
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: _themeMode,
-      home: _Gate(
-        showSplash: _showSplash,
-        onToggleTheme: _toggleTheme,
-      ),
+      home: _Gate(showSplash: _showSplash, onToggleTheme: _toggleTheme),
     );
   }
 }
@@ -97,7 +96,9 @@ class _StitchGradientBackground extends StatelessWidget {
                   shape: BoxShape.circle,
                   gradient: RadialGradient(
                     colors: [
-                      AppTokens.accent.withValues(alpha: p.isDark ? 0.08 : 0.14),
+                      AppTokens.accent.withValues(
+                        alpha: p.isDark ? 0.08 : 0.14,
+                      ),
                       Colors.transparent,
                     ],
                   ),
@@ -214,7 +215,9 @@ class _StitchSplashScreen extends StatelessWidget {
                           child: CircularProgressIndicator(
                             strokeWidth: 2.5,
                             backgroundColor: const Color(0xFF282442),
-                            valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF635BFF)),
+                            valueColor: const AlwaysStoppedAnimation<Color>(
+                              Color(0xFF635BFF),
+                            ),
                           ),
                         ),
                       ),
@@ -249,45 +252,49 @@ class _Gate extends StatelessWidget {
     return switch (profile.state) {
       LoadState.loading when profile.me == null => const _StitchSplashScreen(),
       LoadState.error when profile.me == null => Scaffold(
-          body: _StitchGradientBackground(
-            child: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(24),
-                child: Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(Icons.error_outline_rounded, size: 48, color: AppTokens.error),
-                        const SizedBox(height: 12),
-                        Text(
-                          profile.error ?? 'Failed to load profile',
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 16),
-                        FilledButton.icon(
-                          onPressed: profile.refresh,
-                          icon: const Icon(Icons.refresh_rounded),
-                          label: const Text('Retry'),
-                        ),
-                        const SizedBox(height: 8),
-                        TextButton(
-                          onPressed: context.read<AuthController>().signOut,
-                          child: const Text('Sign out'),
-                        ),
-                      ],
-                    ),
+        body: _StitchGradientBackground(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(
+                        Icons.error_outline_rounded,
+                        size: 48,
+                        color: AppTokens.error,
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        profile.error ?? 'Failed to load profile',
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 16),
+                      FilledButton.icon(
+                        onPressed: profile.refresh,
+                        icon: const Icon(Icons.refresh_rounded),
+                        label: const Text('Retry'),
+                      ),
+                      const SizedBox(height: 8),
+                      TextButton(
+                        onPressed: context.read<AuthController>().signOut,
+                        child: const Text('Sign out'),
+                      ),
+                    ],
                   ),
                 ),
               ),
             ),
           ),
         ),
+      ),
       _ when !profile.hasProfile => _ProfileEditorScreen(
-          isInitialSetup: true,
-          onToggleTheme: onToggleTheme,
-        ),
+        isInitialSetup: true,
+        onToggleTheme: onToggleTheme,
+      ),
       _ => _HomeShell(onToggleTheme: onToggleTheme),
     };
   }
@@ -383,7 +390,10 @@ class _AuthScreenState extends State<_AuthScreen> {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 400),
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 18,
+                  ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -438,7 +448,10 @@ class _AuthScreenState extends State<_AuthScreen> {
                             onPressed: () => setState(() => _authMode = false),
                             child: const Text(
                               'Get Started',
-                              style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w700),
+                              style: TextStyle(
+                                fontSize: 14.5,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
                         ),
@@ -450,13 +463,19 @@ class _AuthScreenState extends State<_AuthScreen> {
                             style: OutlinedButton.styleFrom(
                               foregroundColor: Colors.white,
                               backgroundColor: Colors.transparent,
-                              side: const BorderSide(color: Color(0xFF3A3656), width: 1.2),
+                              side: const BorderSide(
+                                color: Color(0xFF3A3656),
+                                width: 1.2,
+                              ),
                               shape: const StadiumBorder(),
                             ),
                             onPressed: () => setState(() => _authMode = true),
                             child: const Text(
                               'Create an account',
-                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+                              style: TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
                           ),
                         ),
@@ -479,7 +498,9 @@ class _AuthScreenState extends State<_AuthScreen> {
                                 runSpacing: 4,
                                 children: [
                                   Text(
-                                    _authMode == true ? 'Create an account' : 'Sign In',
+                                    _authMode == true
+                                        ? 'Create an account'
+                                        : 'Sign In',
                                     style: const TextStyle(
                                       color: Colors.white,
                                       fontWeight: FontWeight.w800,
@@ -488,13 +509,21 @@ class _AuthScreenState extends State<_AuthScreen> {
                                   ),
                                   TextButton(
                                     style: TextButton.styleFrom(
-                                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 6,
+                                        vertical: 4,
+                                      ),
                                       minimumSize: Size.zero,
-                                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                      tapTargetSize:
+                                          MaterialTapTargetSize.shrinkWrap,
                                     ),
-                                    onPressed: () => setState(() => _authMode = !(_authMode ?? false)),
+                                    onPressed: () => setState(
+                                      () => _authMode = !(_authMode ?? false),
+                                    ),
                                     child: Text(
-                                      _authMode == true ? 'Sign In instead' : 'Create account',
+                                      _authMode == true
+                                          ? 'Sign In instead'
+                                          : 'Create account',
                                       style: const TextStyle(
                                         color: Color(0xFF8C84FF),
                                         fontSize: 12,
@@ -508,20 +537,33 @@ class _AuthScreenState extends State<_AuthScreen> {
                               if (_authMode == true) ...[
                                 TextField(
                                   controller: _name,
-                                  style: const TextStyle(color: Colors.white, fontSize: 13.5),
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 13.5,
+                                  ),
                                   decoration: InputDecoration(
                                     labelText: 'Full Name',
-                                    labelStyle: const TextStyle(color: mutedText),
-                                    prefixIcon: const Icon(Icons.person_outline_rounded, color: mutedText),
+                                    labelStyle: const TextStyle(
+                                      color: mutedText,
+                                    ),
+                                    prefixIcon: const Icon(
+                                      Icons.person_outline_rounded,
+                                      color: mutedText,
+                                    ),
                                     filled: true,
                                     fillColor: fieldFill,
                                     enabledBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(999),
-                                      borderSide: const BorderSide(color: fieldBorder),
+                                      borderSide: const BorderSide(
+                                        color: fieldBorder,
+                                      ),
                                     ),
                                     focusedBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(999),
-                                      borderSide: const BorderSide(color: primaryViolet, width: 1.5),
+                                      borderSide: const BorderSide(
+                                        color: primaryViolet,
+                                        width: 1.5,
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -530,20 +572,31 @@ class _AuthScreenState extends State<_AuthScreen> {
                               TextField(
                                 controller: _email,
                                 keyboardType: TextInputType.emailAddress,
-                                style: const TextStyle(color: Colors.white, fontSize: 13.5),
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 13.5,
+                                ),
                                 decoration: InputDecoration(
                                   labelText: 'University Email',
                                   labelStyle: const TextStyle(color: mutedText),
-                                  prefixIcon: const Icon(Icons.alternate_email_rounded, color: mutedText),
+                                  prefixIcon: const Icon(
+                                    Icons.alternate_email_rounded,
+                                    color: mutedText,
+                                  ),
                                   filled: true,
                                   fillColor: fieldFill,
                                   enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(999),
-                                    borderSide: const BorderSide(color: fieldBorder),
+                                    borderSide: const BorderSide(
+                                      color: fieldBorder,
+                                    ),
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(999),
-                                    borderSide: const BorderSide(color: primaryViolet, width: 1.5),
+                                    borderSide: const BorderSide(
+                                      color: primaryViolet,
+                                      width: 1.5,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -551,20 +604,31 @@ class _AuthScreenState extends State<_AuthScreen> {
                               TextField(
                                 controller: _pass,
                                 obscureText: true,
-                                style: const TextStyle(color: Colors.white, fontSize: 13.5),
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 13.5,
+                                ),
                                 decoration: InputDecoration(
                                   labelText: 'Password (min 6 chars)',
                                   labelStyle: const TextStyle(color: mutedText),
-                                  prefixIcon: const Icon(Icons.lock_outline_rounded, color: mutedText),
+                                  prefixIcon: const Icon(
+                                    Icons.lock_outline_rounded,
+                                    color: mutedText,
+                                  ),
                                   filled: true,
                                   fillColor: fieldFill,
                                   enabledBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(999),
-                                    borderSide: const BorderSide(color: fieldBorder),
+                                    borderSide: const BorderSide(
+                                      color: fieldBorder,
+                                    ),
                                   ),
                                   focusedBorder: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(999),
-                                    borderSide: const BorderSide(color: primaryViolet, width: 1.5),
+                                    borderSide: const BorderSide(
+                                      color: primaryViolet,
+                                      width: 1.5,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -588,8 +652,13 @@ class _AuthScreenState extends State<_AuthScreen> {
                                           ),
                                         )
                                       : Text(
-                                          _authMode == true ? 'Continue to Profile Setup' : 'Sign In to SkillConnect',
-                                          style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                                          _authMode == true
+                                              ? 'Continue to Profile Setup'
+                                              : 'Sign In to SkillConnect',
+                                          style: const TextStyle(
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.w700,
+                                          ),
                                         ),
                                 ),
                               ),
@@ -696,15 +765,17 @@ class _HomeShellState extends State<_HomeShell> {
               if (me != null)
                 Container(
                   padding: const EdgeInsets.all(18),
-                  decoration: BoxDecoration(
-                    gradient: p.heroGradient,
-                  ),
+                  decoration: BoxDecoration(gradient: p.heroGradient),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
                         children: [
-                          GradientAvatar(name: me.name, initials: me.initials, radius: 24),
+                          GradientAvatar(
+                            name: me.name,
+                            initials: me.initials,
+                            radius: 24,
+                          ),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(
@@ -775,7 +846,10 @@ class _HomeShellState extends State<_HomeShell> {
                   padding: const EdgeInsets.all(16),
                   child: Text(
                     'No projects created yet. Tap "Add New Project" above to post a Semester Project or FYP and get tailored teammate matches!',
-                    style: TextStyle(fontSize: 12.5, color: p.onSurfaceSecondary),
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      color: p.onSurfaceSecondary,
+                    ),
                   ),
                 )
               else
@@ -790,7 +864,9 @@ class _HomeShellState extends State<_HomeShell> {
                             tc.team?.id == t.id
                                 ? Icons.radio_button_checked_rounded
                                 : Icons.radio_button_off_rounded,
-                            color: tc.team?.id == t.id ? p.primary : p.onSurfaceSecondary,
+                            color: tc.team?.id == t.id
+                                ? p.primary
+                                : p.onSurfaceSecondary,
                           ),
                           onTap: () {
                             tc.selectActiveTeam(t.id);
@@ -807,11 +883,17 @@ class _HomeShellState extends State<_HomeShell> {
                             t.title,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 13.5,
+                            ),
                           ),
                           subtitle: Text(
                             '${t.projectType} • ${t.openRoles.length} open role(s)',
-                            style: TextStyle(fontSize: 11.5, color: p.onSurfaceSecondary),
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              color: p.onSurfaceSecondary,
+                            ),
                           ),
                         ),
                     ],
@@ -846,14 +928,24 @@ class _HomeShellState extends State<_HomeShell> {
               ),
               ListTile(
                 dense: true,
-                leading: Icon(p.isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded),
-                title: Text(p.isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode'),
+                leading: Icon(
+                  p.isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                ),
+                title: Text(
+                  p.isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode',
+                ),
                 onTap: widget.onToggleTheme,
               ),
               ListTile(
                 dense: true,
-                leading: const Icon(Icons.logout_rounded, color: AppTokens.error),
-                title: const Text('Sign Out', style: TextStyle(color: AppTokens.error)),
+                leading: const Icon(
+                  Icons.logout_rounded,
+                  color: AppTokens.error,
+                ),
+                title: const Text(
+                  'Sign Out',
+                  style: TextStyle(color: AppTokens.error),
+                ),
                 onTap: () {
                   Navigator.pop(context);
                   context.read<AuthController>().signOut();
@@ -880,7 +972,11 @@ class _HomeShellState extends State<_HomeShell> {
                           builder: (ctx) => GestureDetector(
                             onTap: () => Scaffold.of(ctx).openDrawer(),
                             child: me != null
-                                ? GradientAvatar(name: me.name, initials: me.initials, radius: 20)
+                                ? GradientAvatar(
+                                    name: me.name,
+                                    initials: me.initials,
+                                    radius: 20,
+                                  )
                                 : const TeamUpLogo(size: 38),
                           ),
                         ),
@@ -890,7 +986,9 @@ class _HomeShellState extends State<_HomeShell> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                me != null ? 'Hello, ${me.name.split(' ').first}' : 'TeamUp',
+                                me != null
+                                    ? 'Hello, ${me.name.split(' ').first}'
+                                    : 'TeamUp',
                                 style: TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w500,
@@ -937,7 +1035,10 @@ class _HomeShellState extends State<_HomeShell> {
                           icon: const Icon(Icons.add_rounded, size: 16),
                           label: Text(
                             isCompactPhone ? 'New' : 'New Project',
-                            style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                            style: const TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
                         ),
                         const SizedBox(width: 6),
@@ -955,7 +1056,9 @@ class _HomeShellState extends State<_HomeShell> {
                             tooltip: 'Toggle Light / Dark Mode',
                             onPressed: widget.onToggleTheme,
                             icon: Icon(
-                              p.isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                              p.isDark
+                                  ? Icons.light_mode_rounded
+                                  : Icons.dark_mode_rounded,
                               size: 18,
                               color: p.onSurface,
                             ),
@@ -975,7 +1078,11 @@ class _HomeShellState extends State<_HomeShell> {
                               padding: EdgeInsets.zero,
                               tooltip: 'Projects & Menu',
                               onPressed: () => Scaffold.of(ctx).openDrawer(),
-                              icon: Icon(Icons.more_horiz_rounded, size: 19, color: p.onSurface),
+                              icon: Icon(
+                                Icons.more_horiz_rounded,
+                                size: 19,
+                                color: p.onSurface,
+                              ),
                             ),
                           ),
                         ),
@@ -987,17 +1094,29 @@ class _HomeShellState extends State<_HomeShell> {
               if (isOffline)
                 Container(
                   width: double.infinity,
-                  margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                  padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 4,
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 6,
+                    horizontal: 12,
+                  ),
                   decoration: BoxDecoration(
                     color: p.warningTint,
                     borderRadius: BorderRadius.circular(AppTokens.radiusSm),
-                    border: Border.all(color: AppTokens.warning.withValues(alpha: 0.5)),
+                    border: Border.all(
+                      color: AppTokens.warning.withValues(alpha: 0.5),
+                    ),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(Icons.wifi_off_rounded, size: 14, color: p.onWarningTint),
+                      Icon(
+                        Icons.wifi_off_rounded,
+                        size: 14,
+                        color: p.onWarningTint,
+                      ),
                       const SizedBox(width: 6),
                       Flexible(
                         child: Text(
@@ -1013,9 +1132,7 @@ class _HomeShellState extends State<_HomeShell> {
                     ],
                   ),
                 ),
-              Expanded(
-                child: _ResponsiveContainer(child: pages[_tab]),
-              ),
+              Expanded(child: _ResponsiveContainer(child: pages[_tab])),
             ],
           ),
         ),
@@ -1151,9 +1268,14 @@ class _MatchesTab extends StatelessWidget {
                             onTap: () => _showMatchFormulaSheet(context),
                             borderRadius: BorderRadius.circular(999),
                             child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 5,
+                              ),
                               decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: p.isDark ? 0.14 : 0.65),
+                                color: Colors.white.withValues(
+                                  alpha: p.isDark ? 0.14 : 0.65,
+                                ),
                                 borderRadius: BorderRadius.circular(999),
                               ),
                               child: Text(
@@ -1189,13 +1311,22 @@ class _MatchesTab extends StatelessWidget {
                                   child: GestureDetector(
                                     onTap: () => tc.selectActiveTeam(t.id),
                                     child: AnimatedContainer(
-                                      duration: const Duration(milliseconds: 140),
-                                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                                      duration: const Duration(
+                                        milliseconds: 140,
+                                      ),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 14,
+                                        vertical: 8,
+                                      ),
                                       decoration: BoxDecoration(
                                         color: activeTeam?.id == t.id
                                             ? AppTokens.jetBlack
-                                            : Colors.white.withValues(alpha: p.isDark ? 0.14 : 0.65),
-                                        borderRadius: BorderRadius.circular(999),
+                                            : Colors.white.withValues(
+                                                alpha: p.isDark ? 0.14 : 0.65,
+                                              ),
+                                        borderRadius: BorderRadius.circular(
+                                          999,
+                                        ),
                                       ),
                                       child: Text(
                                         '${t.title} (${t.projectType})',
@@ -1219,7 +1350,9 @@ class _MatchesTab extends StatelessWidget {
                           Container(
                             padding: const EdgeInsets.all(14),
                             decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: p.isDark ? 0.08 : 0.55),
+                              color: Colors.white.withValues(
+                                alpha: p.isDark ? 0.08 : 0.55,
+                              ),
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Column(
@@ -1244,9 +1377,16 @@ class _MatchesTab extends StatelessWidget {
                                   crossAxisAlignment: WrapCrossAlignment.end,
                                   children: [
                                     Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
-                                        Text('Candidates', style: TextStyle(fontSize: 11, color: p.onHeroSecondary)),
+                                        Text(
+                                          'Candidates',
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            color: p.onHeroSecondary,
+                                          ),
+                                        ),
                                         Text(
                                           '${mc.matches.length}',
                                           style: TextStyle(
@@ -1259,9 +1399,16 @@ class _MatchesTab extends StatelessWidget {
                                       ],
                                     ),
                                     Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
-                                        Text('Open Roles', style: TextStyle(fontSize: 11, color: p.onHeroSecondary)),
+                                        Text(
+                                          'Open Roles',
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            color: p.onHeroSecondary,
+                                          ),
+                                        ),
                                         Text(
                                           '${activeTeam.openRoles.length}',
                                           style: TextStyle(
@@ -1274,9 +1421,16 @@ class _MatchesTab extends StatelessWidget {
                                       ],
                                     ),
                                     Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
-                                        Text('Skill Gap', style: TextStyle(fontSize: 11, color: p.onHeroSecondary)),
+                                        Text(
+                                          'Skill Gap',
+                                          style: TextStyle(
+                                            fontSize: 11,
+                                            color: p.onHeroSecondary,
+                                          ),
+                                        ),
                                         Text(
                                           '${gap.length}',
                                           style: TextStyle(
@@ -1305,7 +1459,9 @@ class _MatchesTab extends StatelessWidget {
                     margin: const EdgeInsets.only(bottom: 14),
                     padding: const EdgeInsets.all(14),
                     decoration: BoxDecoration(
-                      color: p.isDark ? p.warningTint : Colors.white.withValues(alpha: 0.85),
+                      color: p.isDark
+                          ? p.warningTint
+                          : Colors.white.withValues(alpha: 0.85),
                       borderRadius: BorderRadius.circular(22),
                       border: Border.all(color: p.border),
                     ),
@@ -1325,21 +1481,28 @@ class _MatchesTab extends StatelessWidget {
                           spacing: 6,
                           runSpacing: 6,
                           children: gap
-                              .map((s) => Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
-                                    decoration: BoxDecoration(
-                                      color: p.isDark ? p.surface : AppTokens.pastelRoseLight,
-                                      borderRadius: BorderRadius.circular(999),
+                              .map(
+                                (s) => Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 11,
+                                    vertical: 5,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: p.isDark
+                                        ? p.surface
+                                        : AppTokens.pastelRoseLight,
+                                    borderRadius: BorderRadius.circular(999),
+                                  ),
+                                  child: Text(
+                                    s,
+                                    style: TextStyle(
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: p.onSurface,
                                     ),
-                                    child: Text(
-                                      s,
-                                      style: TextStyle(
-                                        fontSize: 11.5,
-                                        fontWeight: FontWeight.w700,
-                                        color: p.onSurface,
-                                      ),
-                                    ),
-                                  ))
+                                  ),
+                                ),
+                              )
                               .toList(),
                         ),
                       ],
@@ -1353,8 +1516,14 @@ class _MatchesTab extends StatelessWidget {
           final student = m.profile;
           final hasPending = req.hasPendingTo(student.id);
           final rank = index;
-          final cardBg = AppTokens.editorialCardColor(index - 1, isDark: p.isDark);
-          final innerBg = AppTokens.editorialCardSubtle(index - 1, isDark: p.isDark);
+          final cardBg = AppTokens.editorialCardColor(
+            index - 1,
+            isDark: p.isDark,
+          );
+          final innerBg = AppTokens.editorialCardSubtle(
+            index - 1,
+            isDark: p.isDark,
+          );
 
           return Padding(
             padding: const EdgeInsets.only(bottom: 14),
@@ -1376,7 +1545,11 @@ class _MatchesTab extends StatelessWidget {
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          GradientAvatar(name: student.name, initials: student.initials, radius: 23),
+                          GradientAvatar(
+                            name: student.name,
+                            initials: student.initials,
+                            radius: 23,
+                          ),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(
@@ -1398,10 +1571,15 @@ class _MatchesTab extends StatelessWidget {
                                     ),
                                     if (rank <= 3)
                                       Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 8,
+                                          vertical: 3,
+                                        ),
                                         decoration: BoxDecoration(
                                           color: AppTokens.jetBlack,
-                                          borderRadius: BorderRadius.circular(999),
+                                          borderRadius: BorderRadius.circular(
+                                            999,
+                                          ),
                                         ),
                                         child: Text(
                                           '#$rank Top Match',
@@ -1419,26 +1597,40 @@ class _MatchesTab extends StatelessWidget {
                                   spacing: 6,
                                   runSpacing: 4,
                                   children: [
-                                    _MetaPill(icon: Icons.account_balance_rounded, text: student.university),
+                                    _MetaPill(
+                                      icon: Icons.account_balance_rounded,
+                                      text: student.university,
+                                    ),
                                     _MetaPill(
                                       icon: Icons.school_rounded,
-                                      text: '${kDepartmentShort[student.department] ?? student.department} • Sem ${student.semester}',
+                                      text:
+                                          '${kDepartmentShort[student.department] ?? student.department} • Sem ${student.semester}',
                                     ),
-                                    _MetaPill(icon: Icons.folder_special_rounded, text: student.projectType),
+                                    _MetaPill(
+                                      icon: Icons.folder_special_rounded,
+                                      text: student.projectType,
+                                    ),
                                   ],
                                 ),
                               ],
                             ),
                           ),
                           const SizedBox(width: 8),
-                          MatchScoreRing(score: m.score, size: 52, subtitle: 'Match'),
+                          MatchScoreRing(
+                            score: m.score,
+                            size: 52,
+                            subtitle: 'Match',
+                          ),
                         ],
                       ),
 
                       if (student.workExperience.isNotEmpty) ...[
                         const SizedBox(height: 12),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
+                          ),
                           decoration: BoxDecoration(
                             color: innerBg,
                             borderRadius: BorderRadius.circular(14),
@@ -1446,7 +1638,11 @@ class _MatchesTab extends StatelessWidget {
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Icon(Icons.work_outline_rounded, size: 15, color: p.onSurface),
+                              Icon(
+                                Icons.work_outline_rounded,
+                                size: 15,
+                                color: p.onSurface,
+                              ),
                               const SizedBox(width: 7),
                               Expanded(
                                 child: Text(
@@ -1471,7 +1667,11 @@ class _MatchesTab extends StatelessWidget {
                           student.bio,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 13, color: p.onSurface.withValues(alpha: 0.78), height: 1.35),
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: p.onSurface.withValues(alpha: 0.78),
+                            height: 1.35,
+                          ),
                         ),
                       ],
 
@@ -1482,18 +1682,25 @@ class _MatchesTab extends StatelessWidget {
                         children: student.skills.map((s) {
                           final matched = m.matchedSkills.contains(s);
                           return Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 11,
+                              vertical: 5,
+                            ),
                             decoration: BoxDecoration(
                               color: matched
                                   ? AppTokens.jetBlack
-                                  : Colors.white.withValues(alpha: p.isDark ? 0.1 : 0.7),
+                                  : Colors.white.withValues(
+                                      alpha: p.isDark ? 0.1 : 0.7,
+                                    ),
                               borderRadius: BorderRadius.circular(999),
                             ),
                             child: Text(
                               matched ? '✓ $s' : s,
                               style: TextStyle(
                                 fontSize: 11.5,
-                                fontWeight: matched ? FontWeight.w700 : FontWeight.w600,
+                                fontWeight: matched
+                                    ? FontWeight.w700
+                                    : FontWeight.w600,
                                 color: matched ? Colors.white : p.onSurface,
                               ),
                             ),
@@ -1527,14 +1734,23 @@ class _MatchesTab extends StatelessWidget {
                                 Padding(
                                   padding: const EdgeInsets.only(bottom: 3),
                                   child: Row(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
-                                      Icon(Icons.check_circle_rounded, size: 14, color: p.onSurface),
+                                      Icon(
+                                        Icons.check_circle_rounded,
+                                        size: 14,
+                                        color: p.onSurface,
+                                      ),
                                       const SizedBox(width: 6),
                                       Expanded(
                                         child: Text(
                                           r,
-                                          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w500, color: p.onSurface),
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w500,
+                                            color: p.onSurface,
+                                          ),
                                         ),
                                       ),
                                     ],
@@ -1554,7 +1770,11 @@ class _MatchesTab extends StatelessWidget {
                         children: [
                           Text(
                             'Free: ${student.availability.join(', ')}',
-                            style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600, color: p.onSurfaceSecondary),
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w600,
+                              color: p.onSurfaceSecondary,
+                            ),
                           ),
                           Wrap(
                             spacing: 6,
@@ -1562,8 +1782,18 @@ class _MatchesTab extends StatelessWidget {
                             crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
                               TextButton(
-                                onPressed: () => _showStudentDetailSheet(context, student, m),
-                                child: const Text('Profile', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700)),
+                                onPressed: () => _showStudentDetailSheet(
+                                  context,
+                                  student,
+                                  m,
+                                ),
+                                child: const Text(
+                                  'Profile',
+                                  style: TextStyle(
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
                               ),
                               FilledButton.icon(
                                 style: FilledButton.styleFrom(
@@ -1572,15 +1802,22 @@ class _MatchesTab extends StatelessWidget {
                                 ),
                                 onPressed: hasPending
                                     ? null
-                                    : () => _showSendRequestDialog(context, student),
+                                    : () => _showSendRequestDialog(
+                                        context,
+                                        student,
+                                      ),
                                 icon: Icon(
-                                  hasPending ? Icons.hourglass_top_rounded : Icons.north_east_rounded,
+                                  hasPending
+                                      ? Icons.hourglass_top_rounded
+                                      : Icons.north_east_rounded,
                                   size: 15,
                                 ),
                                 label: Text(
                                   hasPending
                                       ? 'Pending'
-                                      : (activeTeam != null ? 'Invite' : 'Connect'),
+                                      : (activeTeam != null
+                                            ? 'Invite'
+                                            : 'Connect'),
                                 ),
                               ),
                             ],
@@ -1669,12 +1906,24 @@ class _DiscoverTab extends StatelessWidget {
                 initialValue: dc.sort,
                 onSelected: dc.setSort,
                 itemBuilder: (_) => const [
-                  PopupMenuItem(value: SortOption.bestMatch, child: Text('Sort: Best Match')),
-                  PopupMenuItem(value: SortOption.name, child: Text('Sort: Name (A–Z)')),
-                  PopupMenuItem(value: SortOption.semester, child: Text('Sort: Semester')),
+                  PopupMenuItem(
+                    value: SortOption.bestMatch,
+                    child: Text('Sort: Best Match'),
+                  ),
+                  PopupMenuItem(
+                    value: SortOption.name,
+                    child: Text('Sort: Name (A–Z)'),
+                  ),
+                  PopupMenuItem(
+                    value: SortOption.semester,
+                    child: Text('Sort: Semester'),
+                  ),
                 ],
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 12,
+                  ),
                   decoration: BoxDecoration(
                     color: p.surface,
                     borderRadius: BorderRadius.circular(AppTokens.radiusMd),
@@ -1691,7 +1940,10 @@ class _DiscoverTab extends StatelessWidget {
                           SortOption.name => 'A–Z',
                           SortOption.semester => 'Sem',
                         },
-                        style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700),
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ],
                   ),
@@ -1710,7 +1962,9 @@ class _DiscoverTab extends StatelessWidget {
                 active: f.university != null,
                 items: kUniversities,
                 onSelected: (v) => dc.setFilters(
-                  v == null ? f.copyWith(clearUniversity: true) : f.copyWith(university: v),
+                  v == null
+                      ? f.copyWith(clearUniversity: true)
+                      : f.copyWith(university: v),
                 ),
               ),
               const SizedBox(width: 8),
@@ -1719,7 +1973,9 @@ class _DiscoverTab extends StatelessWidget {
                 active: f.department != null,
                 items: kDepartments,
                 onSelected: (v) => dc.setFilters(
-                  v == null ? f.copyWith(clearDepartment: true) : f.copyWith(department: v),
+                  v == null
+                      ? f.copyWith(clearDepartment: true)
+                      : f.copyWith(department: v),
                 ),
               ),
               const SizedBox(width: 8),
@@ -1728,7 +1984,9 @@ class _DiscoverTab extends StatelessWidget {
                 active: f.semester != null,
                 items: kSemesters,
                 onSelected: (v) => dc.setFilters(
-                  v == null ? f.copyWith(clearSemester: true) : f.copyWith(semester: v),
+                  v == null
+                      ? f.copyWith(clearSemester: true)
+                      : f.copyWith(semester: v),
                 ),
               ),
               const SizedBox(width: 8),
@@ -1737,7 +1995,9 @@ class _DiscoverTab extends StatelessWidget {
                 active: f.skill != null,
                 items: kSkills,
                 onSelected: (v) => dc.setFilters(
-                  v == null ? f.copyWith(clearSkill: true) : f.copyWith(skill: v),
+                  v == null
+                      ? f.copyWith(clearSkill: true)
+                      : f.copyWith(skill: v),
                 ),
               ),
               const SizedBox(width: 8),
@@ -1746,7 +2006,9 @@ class _DiscoverTab extends StatelessWidget {
                 active: f.projectType != null,
                 items: kProjectTypes,
                 onSelected: (v) => dc.setFilters(
-                  v == null ? f.copyWith(clearProjectType: true) : f.copyWith(projectType: v),
+                  v == null
+                      ? f.copyWith(clearProjectType: true)
+                      : f.copyWith(projectType: v),
                 ),
               ),
               if (dc.hasActiveFilters) ...[
@@ -1769,7 +2031,11 @@ class _DiscoverTab extends StatelessWidget {
             children: [
               Text(
                 'Showing ${dc.results.length} student(s)',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: p.onSurfaceSecondary),
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: p.onSurfaceSecondary,
+                ),
               ),
               Text(
                 'Tap any card for details',
@@ -1780,166 +2046,223 @@ class _DiscoverTab extends StatelessWidget {
         ),
         Expanded(
           child: switch (dc.state) {
-            LoadState.loading => const Center(child: CircularProgressIndicator()),
+            LoadState.loading => const Center(
+              child: CircularProgressIndicator(),
+            ),
             LoadState.error => Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(dc.error ?? 'Failed to load students'),
+                  const SizedBox(height: 8),
+                  FilledButton(
+                    onPressed: dc.refresh,
+                    child: const Text('Retry'),
+                  ),
+                ],
+              ),
+            ),
+            LoadState.empty => Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(dc.error ?? 'Failed to load students'),
+                    Icon(
+                      Icons.search_off_rounded,
+                      size: 48,
+                      color: p.onSurfaceSecondary,
+                    ),
                     const SizedBox(height: 8),
-                    FilledButton(onPressed: dc.refresh, child: const Text('Retry')),
+                    const Text(
+                      'No students match your current search or filters.',
+                    ),
+                    if (dc.hasActiveFilters) ...[
+                      const SizedBox(height: 8),
+                      OutlinedButton(
+                        onPressed: dc.clearFilters,
+                        child: const Text('Clear all filters'),
+                      ),
+                    ],
                   ],
                 ),
               ),
-            LoadState.empty => Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.search_off_rounded, size: 48, color: p.onSurfaceSecondary),
-                      const SizedBox(height: 8),
-                      const Text('No students match your current search or filters.'),
-                      if (dc.hasActiveFilters) ...[
-                        const SizedBox(height: 8),
-                        OutlinedButton(onPressed: dc.clearFilters, child: const Text('Clear all filters')),
-                      ],
-                    ],
-                  ),
-                ),
-              ),
+            ),
             LoadState.ready => ListView.builder(
-                padding: const EdgeInsets.fromLTRB(14, 6, 14, 24),
-                itemCount: dc.results.length,
-                itemBuilder: (context, i) {
-                  final student = dc.results[i];
-                  final match = mc.matchFor(student.id);
-                  final hasPending = req.hasPendingTo(student.id);
-                  final cardBg = AppTokens.editorialCardColor(i, isDark: p.isDark);
-                  final innerBg = AppTokens.editorialCardSubtle(i, isDark: p.isDark);
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: cardBg,
-                        borderRadius: BorderRadius.circular(AppTokens.radiusXl),
-                        boxShadow: p.cardShadow,
-                      ),
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(AppTokens.radiusXl),
-                        onTap: () => _showStudentDetailSheet(context, student, match),
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  GradientAvatar(name: student.name, initials: student.initials, radius: 22),
-                                  const SizedBox(width: 12),
-                                  Expanded(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          student.name,
-                                          style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+              padding: const EdgeInsets.fromLTRB(14, 6, 14, 24),
+              itemCount: dc.results.length,
+              itemBuilder: (context, i) {
+                final student = dc.results[i];
+                final match = mc.matchFor(student.id);
+                final hasPending = req.hasPendingTo(student.id);
+                final cardBg = AppTokens.editorialCardColor(
+                  i,
+                  isDark: p.isDark,
+                );
+                final innerBg = AppTokens.editorialCardSubtle(
+                  i,
+                  isDark: p.isDark,
+                );
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: cardBg,
+                      borderRadius: BorderRadius.circular(AppTokens.radiusXl),
+                      boxShadow: p.cardShadow,
+                    ),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(AppTokens.radiusXl),
+                      onTap: () =>
+                          _showStudentDetailSheet(context, student, match),
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                GradientAvatar(
+                                  name: student.name,
+                                  initials: student.initials,
+                                  radius: 22,
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        student.name,
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.w800,
+                                          fontSize: 16,
                                         ),
-                                        const SizedBox(height: 4),
-                                        Wrap(
-                                          spacing: 6,
-                                          runSpacing: 4,
-                                          children: [
-                                            _MetaPill(icon: Icons.account_balance_rounded, text: student.university),
-                                            _MetaPill(
-                                              icon: Icons.school_rounded,
-                                              text: '${kDepartmentShort[student.department] ?? student.department} • Sem ${student.semester}',
-                                            ),
-                                          ],
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  if (match != null)
-                                    MatchScoreRing(score: match.score, size: 46),
-                                ],
-                              ),
-                              if (student.workExperience.isNotEmpty) ...[
-                                const SizedBox(height: 10),
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
-                                  decoration: BoxDecoration(
-                                    color: innerBg,
-                                    borderRadius: BorderRadius.circular(14),
-                                  ),
-                                  child: Text(
-                                    'Experience: ${student.workExperience}',
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w600,
-                                      color: p.onSurface,
-                                    ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Wrap(
+                                        spacing: 6,
+                                        runSpacing: 4,
+                                        children: [
+                                          _MetaPill(
+                                            icon: Icons.account_balance_rounded,
+                                            text: student.university,
+                                          ),
+                                          _MetaPill(
+                                            icon: Icons.school_rounded,
+                                            text:
+                                                '${kDepartmentShort[student.department] ?? student.department} • Sem ${student.semester}',
+                                          ),
+                                        ],
+                                      ),
+                                    ],
                                   ),
                                 ),
+                                if (match != null)
+                                  MatchScoreRing(score: match.score, size: 46),
                               ],
-                              if (student.bio.isNotEmpty) ...[
-                                const SizedBox(height: 6),
-                                Text(
-                                  student.bio,
+                            ),
+                            if (student.workExperience.isNotEmpty) ...[
+                              const SizedBox(height: 10),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 7,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: innerBg,
+                                  borderRadius: BorderRadius.circular(14),
+                                ),
+                                child: Text(
+                                  'Experience: ${student.workExperience}',
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(fontSize: 12.5, color: p.onSurface.withValues(alpha: 0.78)),
-                                ),
-                              ],
-                              const SizedBox(height: 10),
-                              Wrap(
-                                spacing: 5,
-                                runSpacing: 5,
-                                children: student.skills
-                                    .map((s) => Container(
-                                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                                          decoration: BoxDecoration(
-                                            color: Colors.white.withValues(alpha: p.isDark ? 0.1 : 0.7),
-                                            borderRadius: BorderRadius.circular(999),
-                                          ),
-                                          child: Text(
-                                            s,
-                                            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: p.onSurface),
-                                          ),
-                                        ))
-                                    .toList(),
-                              ),
-                              const SizedBox(height: 10),
-                              Align(
-                                alignment: Alignment.centerRight,
-                                child: FilledButton.icon(
-                                  style: FilledButton.styleFrom(
-                                    backgroundColor: AppTokens.jetBlack,
-                                    foregroundColor: Colors.white,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w600,
+                                    color: p.onSurface,
                                   ),
-                                  onPressed: hasPending
-                                      ? null
-                                      : () => _showSendRequestDialog(context, student),
-                                  icon: Icon(
-                                    hasPending
-                                        ? Icons.hourglass_top_rounded
-                                        : Icons.north_east_rounded,
-                                    size: 15,
-                                  ),
-                                  label: Text(hasPending ? 'Request Pending' : 'Connect'),
                                 ),
                               ),
                             ],
-                          ),
+                            if (student.bio.isNotEmpty) ...[
+                              const SizedBox(height: 6),
+                              Text(
+                                student.bio,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 12.5,
+                                  color: p.onSurface.withValues(alpha: 0.78),
+                                ),
+                              ),
+                            ],
+                            const SizedBox(height: 10),
+                            Wrap(
+                              spacing: 5,
+                              runSpacing: 5,
+                              children: student.skills
+                                  .map(
+                                    (s) => Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 4,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white.withValues(
+                                          alpha: p.isDark ? 0.1 : 0.7,
+                                        ),
+                                        borderRadius: BorderRadius.circular(
+                                          999,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        s,
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w600,
+                                          color: p.onSurface,
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                  .toList(),
+                            ),
+                            const SizedBox(height: 10),
+                            Align(
+                              alignment: Alignment.centerRight,
+                              child: FilledButton.icon(
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: AppTokens.jetBlack,
+                                  foregroundColor: Colors.white,
+                                ),
+                                onPressed: hasPending
+                                    ? null
+                                    : () => _showSendRequestDialog(
+                                        context,
+                                        student,
+                                      ),
+                                icon: Icon(
+                                  hasPending
+                                      ? Icons.hourglass_top_rounded
+                                      : Icons.north_east_rounded,
+                                  size: 15,
+                                ),
+                                label: Text(
+                                  hasPending ? 'Request Pending' : 'Connect',
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
-                  );
-                },
-              ),
+                  ),
+                );
+              },
+            ),
           },
         ),
       ],
@@ -1979,15 +2302,15 @@ class _FilterDropdown<T extends Object> extends StatelessWidget {
             children: [
               Icon(Icons.clear_rounded, size: 16, color: p.primary),
               const SizedBox(width: 6),
-              const Text('Any (clear)', style: TextStyle(fontWeight: FontWeight.w700)),
+              const Text(
+                'Any (clear)',
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
             ],
           ),
         ),
         for (final item in items)
-          PopupMenuItem<Object>(
-            value: item,
-            child: Text('$item'),
-          ),
+          PopupMenuItem<Object>(value: item, child: Text('$item')),
       ],
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
@@ -2072,7 +2395,10 @@ class _ProjectsAndJoinTeamsTab extends StatelessWidget {
               labelColor: Colors.white,
               unselectedLabelColor: p.onSurface,
               labelPadding: const EdgeInsets.symmetric(horizontal: 4),
-              labelStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 11.5),
+              labelStyle: const TextStyle(
+                fontWeight: FontWeight.w800,
+                fontSize: 11.5,
+              ),
               tabs: [
                 Tab(text: 'My Projects (${tc.ownedTeams.length})'),
                 Tab(text: 'Joined (${tc.joinedTeams.length})'),
@@ -2117,7 +2443,9 @@ class _OpenTeamsBoardState extends State<_OpenTeamsBoard> {
       if (_filterType != null && t.projectType != _filterType) return false;
       if (_filterSkill != null &&
           !t.requiredSkills.contains(_filterSkill) &&
-          !t.openRoles.any((r) => (kRoleSkills[r] ?? const []).contains(_filterSkill))) {
+          !t.openRoles.any(
+            (r) => (kRoleSkills[r] ?? const []).contains(_filterSkill),
+          )) {
         return false;
       }
       return true;
@@ -2134,7 +2462,11 @@ class _OpenTeamsBoardState extends State<_OpenTeamsBoard> {
             children: [
               Text(
                 'Filter open teams:',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: p.onSurfaceSecondary),
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: p.onSurfaceSecondary,
+                ),
               ),
               const SizedBox(width: 8),
               _FilterDropdown<String>(
@@ -2165,15 +2497,19 @@ class _OpenTeamsBoardState extends State<_OpenTeamsBoard> {
         ),
         Expanded(
           child: teams.isEmpty
-              ? const Center(child: Text('No open teams match those filters right now.'))
+              ? const Center(
+                  child: Text('No open teams match those filters right now.'),
+                )
               : ListView.builder(
                   padding: const EdgeInsets.fromLTRB(14, 6, 14, 24),
                   itemCount: teams.length,
                   itemBuilder: (context, i) {
                     final t = teams[i];
-                    final owner = t.owner?.profile ?? t.members.firstOrNull?.profile;
+                    final owner =
+                        t.owner?.profile ?? t.members.firstOrNull?.profile;
                     final fit = mc.teamFitScore(t);
-                    final applied = rc.hasPendingForTeam(t.id) ||
+                    final applied =
+                        rc.hasPendingForTeam(t.id) ||
                         (owner != null && rc.hasPendingTo(owner.id));
                     final mySkills = me?.skills.toSet() ?? const <String>{};
 
@@ -2182,7 +2518,9 @@ class _OpenTeamsBoardState extends State<_OpenTeamsBoard> {
                       child: Container(
                         decoration: BoxDecoration(
                           color: p.surface,
-                          borderRadius: BorderRadius.circular(AppTokens.radiusLg),
+                          borderRadius: BorderRadius.circular(
+                            AppTokens.radiusLg,
+                          ),
                           border: Border.all(color: p.border),
                           boxShadow: p.cardShadow,
                         ),
@@ -2200,27 +2538,39 @@ class _OpenTeamsBoardState extends State<_OpenTeamsBoard> {
                                     gradient: p.heroGradient,
                                     borderRadius: BorderRadius.circular(12),
                                   ),
-                                  child: const Icon(Icons.workspaces_rounded, color: Colors.white),
+                                  child: const Icon(
+                                    Icons.workspaces_rounded,
+                                    color: Colors.white,
+                                  ),
                                 ),
                                 const SizedBox(width: 12),
                                 Expanded(
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         t.title,
-                                        style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.w800,
+                                          fontSize: 16,
+                                        ),
                                       ),
                                       const SizedBox(height: 3),
                                       Wrap(
                                         spacing: 6,
                                         runSpacing: 4,
                                         children: [
-                                          _MetaPill(icon: Icons.folder_special_rounded, text: t.projectType),
+                                          _MetaPill(
+                                            icon: Icons.folder_special_rounded,
+                                            text: t.projectType,
+                                          ),
                                           if (owner != null)
                                             _MetaPill(
-                                              icon: Icons.person_outline_rounded,
-                                              text: '${owner.name} • ${owner.university}',
+                                              icon:
+                                                  Icons.person_outline_rounded,
+                                              text:
+                                                  '${owner.name} • ${owner.university}',
                                             ),
                                         ],
                                       ),
@@ -2228,14 +2578,22 @@ class _OpenTeamsBoardState extends State<_OpenTeamsBoard> {
                                   ),
                                 ),
                                 const SizedBox(width: 8),
-                                MatchScoreRing(score: fit, size: 50, subtitle: 'FIT'),
+                                MatchScoreRing(
+                                  score: fit,
+                                  size: 50,
+                                  subtitle: 'FIT',
+                                ),
                               ],
                             ),
                             if (t.description.isNotEmpty) ...[
                               const SizedBox(height: 10),
                               Text(
                                 t.description,
-                                style: TextStyle(fontSize: 13, color: p.onSurface, height: 1.38),
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  color: p.onSurface,
+                                  height: 1.38,
+                                ),
                               ),
                             ],
                             const SizedBox(height: 12),
@@ -2253,28 +2611,39 @@ class _OpenTeamsBoardState extends State<_OpenTeamsBoard> {
                               spacing: 6,
                               runSpacing: 6,
                               children: t.openRoles
-                                  .map((r) => Container(
-                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                                        decoration: BoxDecoration(
-                                          color: p.warningTint,
-                                          borderRadius: BorderRadius.circular(999),
+                                  .map(
+                                    (r) => Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 5,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: p.warningTint,
+                                        borderRadius: BorderRadius.circular(
+                                          999,
                                         ),
-                                        child: Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Icon(Icons.person_search_rounded, size: 13, color: p.onWarningTint),
-                                            const SizedBox(width: 4),
-                                            Text(
-                                              r,
-                                              style: TextStyle(
-                                                fontSize: 11.5,
-                                                fontWeight: FontWeight.w700,
-                                                color: p.onWarningTint,
-                                              ),
+                                      ),
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Icon(
+                                            Icons.person_search_rounded,
+                                            size: 13,
+                                            color: p.onWarningTint,
+                                          ),
+                                          const SizedBox(width: 4),
+                                          Text(
+                                            r,
+                                            style: TextStyle(
+                                              fontSize: 11.5,
+                                              fontWeight: FontWeight.w700,
+                                              color: p.onWarningTint,
                                             ),
-                                          ],
-                                        ),
-                                      ))
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  )
                                   .toList(),
                             ),
                             if (t.requiredSkills.isNotEmpty) ...[
@@ -2295,17 +2664,26 @@ class _OpenTeamsBoardState extends State<_OpenTeamsBoard> {
                                 children: t.requiredSkills.map((s) {
                                   final hasIt = mySkills.contains(s);
                                   return Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 10,
+                                      vertical: 4,
+                                    ),
                                     decoration: BoxDecoration(
-                                      color: hasIt ? p.successTint : p.neutralTint,
+                                      color: hasIt
+                                          ? p.successTint
+                                          : p.neutralTint,
                                       borderRadius: BorderRadius.circular(999),
                                     ),
                                     child: Text(
                                       s,
                                       style: TextStyle(
                                         fontSize: 11.5,
-                                        fontWeight: hasIt ? FontWeight.w700 : FontWeight.w500,
-                                        color: hasIt ? p.onSuccessTint : p.onNeutralTint,
+                                        fontWeight: hasIt
+                                            ? FontWeight.w700
+                                            : FontWeight.w500,
+                                        color: hasIt
+                                            ? p.onSuccessTint
+                                            : p.onNeutralTint,
                                       ),
                                     ),
                                   );
@@ -2321,15 +2699,27 @@ class _OpenTeamsBoardState extends State<_OpenTeamsBoard> {
                               children: [
                                 Text(
                                   'Members (${t.members.length}): ${t.members.map((m) => m.profile.name.split(' ').first).join(', ')}',
-                                  style: TextStyle(fontSize: 12, color: p.onSurfaceSecondary),
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: p.onSurfaceSecondary,
+                                  ),
                                 ),
                                 FilledButton.icon(
-                                  onPressed: applied ? null : () => _showApplyToTeamDialog(context, t),
+                                  onPressed: applied
+                                      ? null
+                                      : () =>
+                                            _showApplyToTeamDialog(context, t),
                                   icon: Icon(
-                                    applied ? Icons.check_rounded : Icons.how_to_reg_rounded,
+                                    applied
+                                        ? Icons.check_rounded
+                                        : Icons.how_to_reg_rounded,
                                     size: 16,
                                   ),
-                                  label: Text(applied ? 'Application Sent' : 'Apply to Join Team'),
+                                  label: Text(
+                                    applied
+                                        ? 'Application Sent'
+                                        : 'Apply to Join Team',
+                                  ),
                                 ),
                               ],
                             ),
@@ -2366,7 +2756,11 @@ class _MyProjectsList extends StatelessWidget {
           ),
           child: Row(
             children: [
-              const Icon(Icons.rocket_launch_rounded, color: AppTokens.accent, size: 26),
+              const Icon(
+                Icons.rocket_launch_rounded,
+                color: AppTokens.accent,
+                size: 26,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -2383,7 +2777,10 @@ class _MyProjectsList extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       'Tap any project card below to view full details, edit project requirements, or manage/remove team members.',
-                      style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.88)),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: Colors.white.withValues(alpha: 0.88),
+                      ),
                     ),
                   ],
                 ),
@@ -2428,7 +2825,9 @@ class _MyProjectsList extends StatelessWidget {
               child: InkWell(
                 borderRadius: BorderRadius.circular(AppTokens.radiusLg),
                 onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute(builder: (_) => _ProjectDetailScreen(projectId: team.id)),
+                  MaterialPageRoute(
+                    builder: (_) => _ProjectDetailScreen(projectId: team.id),
+                  ),
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(16),
@@ -2446,17 +2845,26 @@ class _MyProjectsList extends StatelessWidget {
                             children: [
                               Text(
                                 team.title,
-                                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16.5),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 16.5,
+                                ),
                               ),
                               Text(
                                 '${team.projectType} • ${team.members.length} member(s) • ${team.openRoles.length} open role(s)',
-                                style: TextStyle(fontSize: 12.5, color: p.onSurfaceSecondary),
+                                style: TextStyle(
+                                  fontSize: 12.5,
+                                  color: p.onSurfaceSecondary,
+                                ),
                               ),
                             ],
                           ),
                           if (tc.team?.id == team.id)
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 5,
+                              ),
                               decoration: BoxDecoration(
                                 color: p.successTint,
                                 borderRadius: BorderRadius.circular(999),
@@ -2492,14 +2900,25 @@ class _MyProjectsList extends StatelessWidget {
                           spacing: 6,
                           runSpacing: 6,
                           children: team.requiredSkills
-                              .map((s) => Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                                    decoration: BoxDecoration(
-                                      color: p.neutralTint,
-                                      borderRadius: BorderRadius.circular(999),
+                              .map(
+                                (s) => Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 9,
+                                    vertical: 4,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: p.neutralTint,
+                                    borderRadius: BorderRadius.circular(999),
+                                  ),
+                                  child: Text(
+                                    s,
+                                    style: TextStyle(
+                                      fontSize: 11,
+                                      color: p.onNeutralTint,
                                     ),
-                                    child: Text(s, style: TextStyle(fontSize: 11, color: p.onNeutralTint)),
-                                  ))
+                                  ),
+                                ),
+                              )
                               .toList(),
                         ),
                       ],
@@ -2514,24 +2933,33 @@ class _MyProjectsList extends StatelessWidget {
                         children: [
                           Text(
                             'Members: ${team.members.map((m) => m.profile.name.split(' ').first).join(', ')}',
-                            style: TextStyle(fontSize: 12, color: p.onSurfaceSecondary),
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: p.onSurfaceSecondary,
+                            ),
                           ),
                           Wrap(
                             spacing: 8,
                             runSpacing: 6,
                             children: [
                               OutlinedButton.icon(
-                                onPressed: () => _showEditProjectDialog(context, team),
+                                onPressed: () =>
+                                    _showEditProjectDialog(context, team),
                                 icon: const Icon(Icons.edit_outlined, size: 15),
                                 label: const Text('Edit'),
                               ),
                               FilledButton.tonalIcon(
                                 onPressed: () => Navigator.of(context).push(
                                   MaterialPageRoute(
-                                    builder: (_) => _ProjectDetailScreen(projectId: team.id),
+                                    builder: (_) => _ProjectDetailScreen(
+                                      projectId: team.id,
+                                    ),
                                   ),
                                 ),
-                                icon: const Icon(Icons.open_in_new_rounded, size: 15),
+                                icon: const Icon(
+                                  Icons.open_in_new_rounded,
+                                  size: 15,
+                                ),
                                 label: const Text('Manage Team'),
                               ),
                             ],
@@ -2572,7 +3000,11 @@ class _JoinedProjectsList extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(Icons.assignment_ind_rounded, color: p.onPrimaryTint, size: 26),
+              Icon(
+                Icons.assignment_ind_rounded,
+                color: p.onPrimaryTint,
+                size: 26,
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -2589,7 +3021,10 @@ class _JoinedProjectsList extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       'Tap any joined project below to view your assigned role, checklist of responsibilities, and teammates.',
-                      style: TextStyle(fontSize: 12, color: p.onPrimaryTint.withValues(alpha: 0.9)),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: p.onPrimaryTint.withValues(alpha: 0.9),
+                      ),
                     ),
                   ],
                 ),
@@ -2614,7 +3049,9 @@ class _JoinedProjectsList extends StatelessWidget {
             builder: (context) {
               final myRole = tc.myRoleIn(team);
               final owner = team.owner?.profile;
-              final duties = kRoleResponsibilities[myRole] ?? kRoleResponsibilities['Member']!;
+              final duties =
+                  kRoleResponsibilities[myRole] ??
+                  kRoleResponsibilities['Member']!;
               return Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: Container(
@@ -2627,7 +3064,10 @@ class _JoinedProjectsList extends StatelessWidget {
                   child: InkWell(
                     borderRadius: BorderRadius.circular(AppTokens.radiusLg),
                     onTap: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => _ProjectDetailScreen(projectId: team.id)),
+                      MaterialPageRoute(
+                        builder: (_) =>
+                            _ProjectDetailScreen(projectId: team.id),
+                      ),
                     ),
                     child: Padding(
                       padding: const EdgeInsets.all(16),
@@ -2645,16 +3085,25 @@ class _JoinedProjectsList extends StatelessWidget {
                                 children: [
                                   Text(
                                     team.title,
-                                    style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 16,
+                                    ),
                                   ),
                                   Text(
                                     '${team.projectType} • Project Lead: ${owner?.name ?? 'Student'}',
-                                    style: TextStyle(fontSize: 12, color: p.onSurfaceSecondary),
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: p.onSurfaceSecondary,
+                                    ),
                                   ),
                                 ],
                               ),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 5,
+                                ),
                                 decoration: BoxDecoration(
                                   color: p.successTint,
                                   borderRadius: BorderRadius.circular(999),
@@ -2672,14 +3121,22 @@ class _JoinedProjectsList extends StatelessWidget {
                           ),
                           if (team.description.isNotEmpty) ...[
                             const SizedBox(height: 8),
-                            Text(team.description, style: TextStyle(fontSize: 13, color: p.onSurface)),
+                            Text(
+                              team.description,
+                              style: TextStyle(
+                                fontSize: 13,
+                                color: p.onSurface,
+                              ),
+                            ),
                           ],
                           const SizedBox(height: 12),
                           Container(
                             padding: const EdgeInsets.all(12),
                             decoration: BoxDecoration(
                               color: p.surfaceSubtle,
-                              borderRadius: BorderRadius.circular(AppTokens.radiusMd),
+                              borderRadius: BorderRadius.circular(
+                                AppTokens.radiusMd,
+                              ),
                               border: Border.all(color: p.border),
                             ),
                             child: Column(
@@ -2699,12 +3156,22 @@ class _JoinedProjectsList extends StatelessWidget {
                                   Padding(
                                     padding: const EdgeInsets.only(bottom: 4),
                                     child: Row(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
-                                        Icon(Icons.task_alt_rounded, size: 15, color: p.onSuccessTint),
+                                        Icon(
+                                          Icons.task_alt_rounded,
+                                          size: 15,
+                                          color: p.onSuccessTint,
+                                        ),
                                         const SizedBox(width: 7),
                                         Expanded(
-                                          child: Text(d, style: const TextStyle(fontSize: 12.5)),
+                                          child: Text(
+                                            d,
+                                            style: const TextStyle(
+                                              fontSize: 12.5,
+                                            ),
+                                          ),
                                         ),
                                       ],
                                     ),
@@ -2721,24 +3188,35 @@ class _JoinedProjectsList extends StatelessWidget {
                             children: [
                               Text(
                                 'Team (${team.members.length}): ${team.members.map((m) => m.profile.name.split(' ').first).join(', ')}',
-                                style: TextStyle(fontSize: 12, color: p.onSurfaceSecondary),
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  color: p.onSurfaceSecondary,
+                                ),
                               ),
                               Wrap(
                                 spacing: 8,
                                 runSpacing: 6,
                                 children: [
                                   OutlinedButton(
-                                    style: OutlinedButton.styleFrom(foregroundColor: AppTokens.error),
-                                    onPressed: () => _confirmLeaveTeam(context, team),
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor: AppTokens.error,
+                                    ),
+                                    onPressed: () =>
+                                        _confirmLeaveTeam(context, team),
                                     child: const Text('Leave Project'),
                                   ),
                                   FilledButton.tonalIcon(
                                     onPressed: () => Navigator.of(context).push(
                                       MaterialPageRoute(
-                                        builder: (_) => _ProjectDetailScreen(projectId: team.id),
+                                        builder: (_) => _ProjectDetailScreen(
+                                          projectId: team.id,
+                                        ),
                                       ),
                                     ),
-                                    icon: const Icon(Icons.visibility_outlined, size: 15),
+                                    icon: const Icon(
+                                      Icons.visibility_outlined,
+                                      size: 15,
+                                    ),
                                     label: const Text('Full Details'),
                                   ),
                                 ],
@@ -2788,7 +3266,8 @@ class _ProjectDetailScreenState extends State<_ProjectDetailScreen> {
     }
 
     final myRole = tc.myRoleIn(team);
-    final duties = kRoleResponsibilities[myRole] ?? kRoleResponsibilities['Member']!;
+    final duties =
+        kRoleResponsibilities[myRole] ?? kRoleResponsibilities['Member']!;
 
     return Scaffold(
       appBar: AppBar(
@@ -2828,7 +3307,10 @@ class _ProjectDetailScreenState extends State<_ProjectDetailScreen> {
                       runSpacing: 6,
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
                           decoration: BoxDecoration(
                             color: AppTokens.accent,
                             borderRadius: BorderRadius.circular(999),
@@ -2843,7 +3325,10 @@ class _ProjectDetailScreenState extends State<_ProjectDetailScreen> {
                           ),
                         ),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
+                          ),
                           decoration: BoxDecoration(
                             color: Colors.white.withValues(alpha: 0.18),
                             borderRadius: BorderRadius.circular(999),
@@ -2894,16 +3379,24 @@ class _ProjectDetailScreenState extends State<_ProjectDetailScreen> {
                               tc.selectActiveTeam(team.id);
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text('Smart Match is now ranking candidates for "${team.title}"!'),
+                                  content: Text(
+                                    'Smart Match is now ranking candidates for "${team.title}"!',
+                                  ),
                                 ),
                               );
                             },
-                            icon: const Icon(Icons.auto_awesome_rounded, size: 16),
+                            icon: const Icon(
+                              Icons.auto_awesome_rounded,
+                              size: 16,
+                            ),
                             label: const Text('Set as Active for Smart Match'),
                           )
                         else
                           Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 7,
+                            ),
                             decoration: BoxDecoration(
                               color: Colors.white.withValues(alpha: 0.16),
                               borderRadius: BorderRadius.circular(999),
@@ -2911,7 +3404,11 @@ class _ProjectDetailScreenState extends State<_ProjectDetailScreen> {
                             child: const Row(
                               mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(Icons.check_circle_rounded, size: 15, color: AppTokens.accent),
+                                Icon(
+                                  Icons.check_circle_rounded,
+                                  size: 15,
+                                  color: AppTokens.accent,
+                                ),
                                 SizedBox(width: 6),
                                 Text(
                                   'Currently Active for Smart Match',
@@ -2945,7 +3442,11 @@ class _ProjectDetailScreenState extends State<_ProjectDetailScreen> {
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.assignment_turned_in_rounded, size: 18, color: p.primary),
+                        Icon(
+                          Icons.assignment_turned_in_rounded,
+                          size: 18,
+                          color: p.primary,
+                        ),
                         const SizedBox(width: 8),
                         Expanded(
                           child: Text(
@@ -2963,7 +3464,10 @@ class _ProjectDetailScreenState extends State<_ProjectDetailScreen> {
                     const SizedBox(height: 4),
                     Text(
                       'Tap tasks to track your progress on this project:',
-                      style: TextStyle(fontSize: 12, color: p.onSurfaceSecondary),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: p.onSurfaceSecondary,
+                      ),
                     ),
                     const SizedBox(height: 8),
                     for (var i = 0; i < duties.length; i++)
@@ -2983,8 +3487,12 @@ class _ProjectDetailScreenState extends State<_ProjectDetailScreen> {
                           duties[i],
                           style: TextStyle(
                             fontSize: 13,
-                            decoration: _completedTasks.contains(i) ? TextDecoration.lineThrough : null,
-                            color: _completedTasks.contains(i) ? p.onSurfaceSecondary : p.onSurface,
+                            decoration: _completedTasks.contains(i)
+                                ? TextDecoration.lineThrough
+                                : null,
+                            color: _completedTasks.contains(i)
+                                ? p.onSurfaceSecondary
+                                : p.onSurface,
                           ),
                         ),
                       ),
@@ -3020,7 +3528,10 @@ class _ProjectDetailScreenState extends State<_ProjectDetailScreen> {
                         if (team.iAmOwner)
                           Text(
                             'Tap person-remove icon to remove a member',
-                            style: TextStyle(fontSize: 11, color: p.onSurfaceSecondary),
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: p.onSurfaceSecondary,
+                            ),
                           ),
                       ],
                     ),
@@ -3042,19 +3553,30 @@ class _ProjectDetailScreenState extends State<_ProjectDetailScreen> {
                                 children: [
                                   Text(
                                     '${m.profile.name}${m.profile.isMe ? ' (You)' : ''}',
-                                    style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 14,
+                                    ),
                                   ),
                                   Text(
                                     '${m.profile.university} • ${m.profile.department} (Sem ${m.profile.semester})',
-                                    style: TextStyle(fontSize: 11.5, color: p.onSurfaceSecondary),
+                                    style: TextStyle(
+                                      fontSize: 11.5,
+                                      color: p.onSurfaceSecondary,
+                                    ),
                                   ),
                                 ],
                               ),
                             ),
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 4,
+                              ),
                               decoration: BoxDecoration(
-                                color: m.isOwner ? p.primaryTint : p.neutralTint,
+                                color: m.isOwner
+                                    ? p.primaryTint
+                                    : p.neutralTint,
                                 borderRadius: BorderRadius.circular(999),
                               ),
                               child: Text(
@@ -3062,16 +3584,31 @@ class _ProjectDetailScreenState extends State<_ProjectDetailScreen> {
                                 style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w700,
-                                  color: m.isOwner ? p.onPrimaryTint : p.onNeutralTint,
+                                  color: m.isOwner
+                                      ? p.onPrimaryTint
+                                      : p.onNeutralTint,
                                 ),
                               ),
                             ),
-                            if (team.iAmOwner && !m.isOwner && !m.profile.isMe) ...[
+                            if (team.iAmOwner &&
+                                !m.isOwner &&
+                                !m.profile.isMe) ...[
                               const SizedBox(width: 4),
                               IconButton(
-                                tooltip: 'Remove ${m.profile.name} from project',
-                                icon: const Icon(Icons.person_remove_outlined, color: AppTokens.error, size: 20),
-                                onPressed: tc.busy ? null : () => _confirmRemoveMember(context, team, m),
+                                tooltip:
+                                    'Remove ${m.profile.name} from project',
+                                icon: const Icon(
+                                  Icons.person_remove_outlined,
+                                  color: AppTokens.error,
+                                  size: 20,
+                                ),
+                                onPressed: tc.busy
+                                    ? null
+                                    : () => _confirmRemoveMember(
+                                        context,
+                                        team,
+                                        m,
+                                      ),
                               ),
                             ],
                           ],
@@ -3089,27 +3626,38 @@ class _ProjectDetailScreenState extends State<_ProjectDetailScreen> {
                     ),
                     const SizedBox(height: 8),
                     if (team.openRoles.isEmpty)
-                      Text('All roles filled!', style: TextStyle(color: p.onSuccessTint, fontSize: 12.5))
+                      Text(
+                        'All roles filled!',
+                        style: TextStyle(
+                          color: p.onSuccessTint,
+                          fontSize: 12.5,
+                        ),
+                      )
                     else
                       Wrap(
                         spacing: 6,
                         runSpacing: 6,
                         children: team.openRoles
-                            .map((r) => Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                                  decoration: BoxDecoration(
-                                    color: p.warningTint,
-                                    borderRadius: BorderRadius.circular(999),
+                            .map(
+                              (r) => Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 4,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: p.warningTint,
+                                  borderRadius: BorderRadius.circular(999),
+                                ),
+                                child: Text(
+                                  'Open Role: $r',
+                                  style: TextStyle(
+                                    fontSize: 11.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: p.onWarningTint,
                                   ),
-                                  child: Text(
-                                    'Open Role: $r',
-                                    style: TextStyle(
-                                      fontSize: 11.5,
-                                      fontWeight: FontWeight.w700,
-                                      color: p.onWarningTint,
-                                    ),
-                                  ),
-                                ))
+                                ),
+                              ),
+                            )
                             .toList(),
                       ),
                     if (team.requiredSkills.isNotEmpty) ...[
@@ -3118,7 +3666,12 @@ class _ProjectDetailScreenState extends State<_ProjectDetailScreen> {
                         spacing: 6,
                         runSpacing: 6,
                         children: team.requiredSkills
-                            .map((s) => Chip(label: Text(s), visualDensity: VisualDensity.compact))
+                            .map(
+                              (s) => Chip(
+                                label: Text(s),
+                                visualDensity: VisualDensity.compact,
+                              ),
+                            )
                             .toList(),
                       ),
                     ],
@@ -3140,19 +3693,25 @@ class _ProjectDetailScreenState extends State<_ProjectDetailScreen> {
                   OutlinedButton.icon(
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppTokens.error,
-                      side: BorderSide(color: AppTokens.error.withValues(alpha: 0.5)),
+                      side: BorderSide(
+                        color: AppTokens.error.withValues(alpha: 0.5),
+                      ),
                     ),
                     onPressed: tc.busy
                         ? null
                         : () async {
                             await _confirmLeaveTeam(context, team);
                             if (context.mounted &&
-                                !context.read<TeamController>().myTeams.any((t) => t.id == team.id)) {
+                                !context.read<TeamController>().myTeams.any(
+                                  (t) => t.id == team.id,
+                                )) {
                               Navigator.of(context).pop();
                             }
                           },
                     icon: const Icon(Icons.exit_to_app_rounded, size: 16),
-                    label: Text(team.iAmOwner ? 'Disband Project' : 'Leave Project'),
+                    label: Text(
+                      team.iAmOwner ? 'Disband Project' : 'Leave Project',
+                    ),
                   ),
                 ],
               ),
@@ -3211,7 +3770,10 @@ class _RequestsTab extends StatelessWidget {
               ),
               labelColor: Colors.white,
               unselectedLabelColor: p.onSurface,
-              labelStyle: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5),
+              labelStyle: const TextStyle(
+                fontWeight: FontWeight.w800,
+                fontSize: 12.5,
+              ),
               tabs: [
                 Tab(text: 'Received (${rc.received.length})'),
                 Tab(text: 'Sent & Applied (${rc.sent.length})'),
@@ -3244,7 +3806,9 @@ class _RequestList extends StatelessWidget {
     if (requests.isEmpty) {
       return Center(
         child: Text(
-          isReceived ? 'No received requests yet.' : 'No sent requests or team applications yet.',
+          isReceived
+              ? 'No received requests yet.'
+              : 'No sent requests or team applications yet.',
           style: TextStyle(color: p.onSurfaceSecondary),
         ),
       );
@@ -3278,16 +3842,26 @@ class _RequestList extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    GradientAvatar(name: other.name, initials: other.initials, radius: 21),
+                    GradientAvatar(
+                      name: other.name,
+                      initials: other.initials,
+                      radius: 21,
+                    ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(other.name, style: const TextStyle(fontWeight: FontWeight.w800)),
+                          Text(
+                            other.name,
+                            style: const TextStyle(fontWeight: FontWeight.w800),
+                          ),
                           Text(
                             '${other.university} • ${kDepartmentShort[other.department] ?? other.department} • Sem ${other.semester}',
-                            style: TextStyle(fontSize: 12, color: p.onSurfaceSecondary),
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: p.onSurfaceSecondary,
+                            ),
                           ),
                           if (r.teamTitle != null)
                             Text(
@@ -3302,14 +3876,21 @@ class _RequestList extends StatelessWidget {
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
+                      ),
                       decoration: BoxDecoration(
                         color: bg,
                         borderRadius: BorderRadius.circular(999),
                       ),
                       child: Text(
                         r.status.name.toUpperCase(),
-                        style: TextStyle(color: fg, fontWeight: FontWeight.w800, fontSize: 10.5),
+                        style: TextStyle(
+                          color: fg,
+                          fontWeight: FontWeight.w800,
+                          fontSize: 10.5,
+                        ),
                       ),
                     ),
                   ],
@@ -3324,7 +3905,11 @@ class _RequestList extends StatelessWidget {
                   ),
                   child: Text(
                     '"${r.message}"',
-                    style: TextStyle(fontStyle: FontStyle.italic, color: p.onSurface, fontSize: 13),
+                    style: TextStyle(
+                      fontStyle: FontStyle.italic,
+                      color: p.onSurface,
+                      fontSize: 13,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -3332,14 +3917,25 @@ class _RequestList extends StatelessWidget {
                   spacing: 5,
                   runSpacing: 5,
                   children: other.skills
-                      .map((s) => Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
-                            decoration: BoxDecoration(
-                              color: p.neutralTint,
-                              borderRadius: BorderRadius.circular(999),
+                      .map(
+                        (s) => Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 9,
+                            vertical: 3,
+                          ),
+                          decoration: BoxDecoration(
+                            color: p.neutralTint,
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            s,
+                            style: TextStyle(
+                              fontSize: 11,
+                              color: p.onNeutralTint,
                             ),
-                            child: Text(s, style: TextStyle(fontSize: 11, color: p.onNeutralTint)),
-                          ))
+                          ),
+                        ),
+                      )
                       .toList(),
                 ),
                 if (r.status == RequestStatus.pending) ...[
@@ -3356,8 +3952,11 @@ class _RequestList extends StatelessWidget {
                                   : () async {
                                       final err = await rc.reject(r.id);
                                       if (err != null && context.mounted) {
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(SnackBar(content: Text(err)));
+                                        ScaffoldMessenger.of(
+                                          context,
+                                        ).showSnackBar(
+                                          SnackBar(content: Text(err)),
+                                        );
                                       }
                                     },
                               child: const Text('Reject'),
@@ -3368,12 +3967,19 @@ class _RequestList extends StatelessWidget {
                                   : () async {
                                       final err = await rc.accept(r.id);
                                       if (err != null && context.mounted) {
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(SnackBar(content: Text(err)));
+                                        ScaffoldMessenger.of(
+                                          context,
+                                        ).showSnackBar(
+                                          SnackBar(content: Text(err)),
+                                        );
                                       } else if (context.mounted) {
-                                        ScaffoldMessenger.of(context).showSnackBar(
+                                        ScaffoldMessenger.of(
+                                          context,
+                                        ).showSnackBar(
                                           SnackBar(
-                                            content: Text('Accepted ${other.name} into your project team!'),
+                                            content: Text(
+                                              'Accepted ${other.name} into your project team!',
+                                            ),
                                           ),
                                         );
                                       }
@@ -3384,7 +3990,9 @@ class _RequestList extends StatelessWidget {
                           ]
                         : [
                             OutlinedButton.icon(
-                              onPressed: busy ? null : () => _confirmCancelRequest(context, r),
+                              onPressed: busy
+                                  ? null
+                                  : () => _confirmCancelRequest(context, r),
                               icon: const Icon(Icons.close_rounded, size: 16),
                               label: const Text('Cancel Request'),
                             ),
@@ -3414,7 +4022,10 @@ class _ProfileTab extends StatelessWidget {
     final p = AppPalette.of(context);
     final me = pc.me;
     if (me == null) {
-      return _ProfileEditorScreen(isInitialSetup: true, onToggleTheme: onToggleTheme);
+      return _ProfileEditorScreen(
+        isInitialSetup: true,
+        onToggleTheme: onToggleTheme,
+      );
     }
 
     final pct = (pc.completeness * 100).round();
@@ -3434,7 +4045,11 @@ class _ProfileTab extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  GradientAvatar(name: me.name, initials: me.initials, radius: 30),
+                  GradientAvatar(
+                    name: me.name,
+                    initials: me.initials,
+                    radius: 30,
+                  ),
                   const SizedBox(width: 14),
                   Expanded(
                     child: Column(
@@ -3452,11 +4067,17 @@ class _ProfileTab extends StatelessWidget {
                         const SizedBox(height: 2),
                         Text(
                           '${me.university} • ${me.department}',
-                          style: TextStyle(color: p.onHeroSecondary, fontSize: 13),
+                          style: TextStyle(
+                            color: p.onHeroSecondary,
+                            fontSize: 13,
+                          ),
                         ),
                         Text(
                           'Semester ${me.semester} • ${tc.ownedTeams.length} Owned • ${tc.joinedTeams.length} Joined',
-                          style: TextStyle(color: p.onHeroSecondary, fontSize: 12.5),
+                          style: TextStyle(
+                            color: p.onHeroSecondary,
+                            fontSize: 12.5,
+                          ),
                         ),
                       ],
                     ),
@@ -3517,7 +4138,10 @@ class _ProfileTab extends StatelessWidget {
                             pc.missingFields.isEmpty
                                 ? 'Profile is 100% complete & ready for Smart Match.'
                                 : 'Add to reach 100%: ${pc.missingFields.join(', ')}',
-                            style: TextStyle(fontSize: 11.5, color: p.onSurfaceSecondary),
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              color: p.onSurfaceSecondary,
+                            ),
                           ),
                         ],
                       ),
@@ -3531,7 +4155,9 @@ class _ProfileTab extends StatelessWidget {
                         border: Border.all(color: p.border),
                       ),
                       child: Icon(
-                        pc.missingFields.isEmpty ? Icons.verified_rounded : Icons.lock_open_rounded,
+                        pc.missingFields.isEmpty
+                            ? Icons.verified_rounded
+                            : Icons.lock_open_rounded,
                         size: 20,
                         color: p.onSurface,
                       ),
@@ -3557,57 +4183,98 @@ class _ProfileTab extends StatelessWidget {
               if (me.workExperience.isNotEmpty) ...[
                 Text(
                   'WORK EXPERIENCE & ACHIEVEMENTS',
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 11, color: p.onSurfaceSecondary),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 11,
+                    color: p.onSurfaceSecondary,
+                  ),
                 ),
                 const SizedBox(height: 6),
-                Text(me.workExperience, style: const TextStyle(fontSize: 13.5, height: 1.4)),
+                Text(
+                  me.workExperience,
+                  style: const TextStyle(fontSize: 13.5, height: 1.4),
+                ),
                 const SizedBox(height: 16),
               ],
               if (me.bio.isNotEmpty) ...[
                 Text(
                   'ABOUT ME / BIO',
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 11, color: p.onSurfaceSecondary),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 11,
+                    color: p.onSurfaceSecondary,
+                  ),
                 ),
                 const SizedBox(height: 6),
-                Text(me.bio, style: const TextStyle(fontSize: 13.5, height: 1.4)),
+                Text(
+                  me.bio,
+                  style: const TextStyle(fontSize: 13.5, height: 1.4),
+                ),
                 const SizedBox(height: 16),
               ],
               Text(
                 'MY TECHNICAL & SOFT SKILLS',
-                style: TextStyle(fontWeight: FontWeight.w800, fontSize: 11, color: p.onSurfaceSecondary),
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 11,
+                  color: p.onSurfaceSecondary,
+                ),
               ),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 6,
                 runSpacing: 6,
                 children: me.skills
-                    .map((s) => Chip(label: Text(s), visualDensity: VisualDensity.compact))
+                    .map(
+                      (s) => Chip(
+                        label: Text(s),
+                        visualDensity: VisualDensity.compact,
+                      ),
+                    )
                     .toList(),
               ),
               const SizedBox(height: 16),
               Text(
                 'INTERESTS & DOMAINS',
-                style: TextStyle(fontWeight: FontWeight.w800, fontSize: 11, color: p.onSurfaceSecondary),
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 11,
+                  color: p.onSurfaceSecondary,
+                ),
               ),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 6,
                 runSpacing: 6,
                 children: me.interests
-                    .map((s) => Chip(label: Text(s), visualDensity: VisualDensity.compact))
+                    .map(
+                      (s) => Chip(
+                        label: Text(s),
+                        visualDensity: VisualDensity.compact,
+                      ),
+                    )
                     .toList(),
               ),
               const SizedBox(height: 16),
               Text(
                 'WEEKLY AVAILABILITY',
-                style: TextStyle(fontWeight: FontWeight.w800, fontSize: 11, color: p.onSurfaceSecondary),
+                style: TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 11,
+                  color: p.onSurfaceSecondary,
+                ),
               ),
               const SizedBox(height: 8),
               Wrap(
                 spacing: 6,
                 runSpacing: 6,
                 children: me.availability
-                    .map((s) => Chip(label: Text(s), visualDensity: VisualDensity.compact))
+                    .map(
+                      (s) => Chip(
+                        label: Text(s),
+                        visualDensity: VisualDensity.compact,
+                      ),
+                    )
                     .toList(),
               ),
             ],
@@ -3621,7 +4288,10 @@ class _ProfileTab extends StatelessWidget {
 class _ProfileEditorScreen extends StatefulWidget {
   final bool isInitialSetup;
   final VoidCallback? onToggleTheme;
-  const _ProfileEditorScreen({required this.isInitialSetup, this.onToggleTheme});
+  const _ProfileEditorScreen({
+    required this.isInitialSetup,
+    this.onToggleTheme,
+  });
   @override
   State<_ProfileEditorScreen> createState() => _ProfileEditorScreenState();
 }
@@ -3645,7 +4315,9 @@ class _ProfileEditorScreenState extends State<_ProfileEditorScreen> {
     _name = TextEditingController(text: me?.name ?? auth.signUpName ?? '');
     _workExp = TextEditingController(text: me?.workExperience ?? '');
     _bio = TextEditingController(text: me?.bio ?? '');
-    _uni = (me != null && kUniversities.contains(me.university)) ? me.university : kUniversities.first;
+    _uni = (me != null && kUniversities.contains(me.university))
+        ? me.university
+        : kUniversities.first;
     _dept = me?.department ?? kDepartments.first;
     _sem = me?.semester ?? 7;
     _skills = {...?me?.skills};
@@ -3656,26 +4328,30 @@ class _ProfileEditorScreenState extends State<_ProfileEditorScreen> {
   Future<void> _save() async {
     final pc = context.read<ProfileController>();
     final prev = pc.me;
-    final err = await pc.save(Profile(
-      name: _name.text,
-      university: _uni,
-      department: _dept,
-      semester: _sem,
-      projectType: prev?.projectType ?? 'FYP',
-      skillsNeeded: prev?.skillsNeeded ?? [],
-      workExperience: _workExp.text,
-      bio: _bio.text,
-      skills: _skills.toList(),
-      interests: _interests.toList(),
-      availability: _avail.toList(),
-    ));
+    final err = await pc.save(
+      Profile(
+        name: _name.text,
+        university: _uni,
+        department: _dept,
+        semester: _sem,
+        projectType: prev?.projectType ?? 'FYP',
+        skillsNeeded: prev?.skillsNeeded ?? [],
+        workExperience: _workExp.text,
+        bio: _bio.text,
+        skills: _skills.toList(),
+        interests: _interests.toList(),
+        availability: _avail.toList(),
+      ),
+    );
     if (!mounted) return;
     if (err != null) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(err)));
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Profile saved! Add your projects anytime from the "+ New Project" button.'),
+          content: Text(
+            'Profile saved! Add your projects anytime from the "+ New Project" button.',
+          ),
         ),
       );
       if (!widget.isInitialSetup) {
@@ -3690,12 +4366,16 @@ class _ProfileEditorScreenState extends State<_ProfileEditorScreen> {
     final p = AppPalette.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.isInitialSetup ? 'Set Up Student Profile' : 'Edit My Profile'),
+        title: Text(
+          widget.isInitialSetup ? 'Set Up Student Profile' : 'Edit My Profile',
+        ),
         actions: [
           if (widget.onToggleTheme != null)
             IconButton(
               onPressed: widget.onToggleTheme,
-              icon: Icon(p.isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded),
+              icon: Icon(
+                p.isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+              ),
             ),
           if (widget.isInitialSetup)
             IconButton(
@@ -3720,7 +4400,11 @@ class _ProfileEditorScreenState extends State<_ProfileEditorScreen> {
                   child: const Text(
                     'Welcome to TeamUp! Enter your academic details, skills & work experience below. '
                     'Once your profile is created, you can add Semester Projects or FYPs from the top bar or side menu!',
-                    style: TextStyle(fontSize: 12.5, color: Colors.white, height: 1.38),
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      color: Colors.white,
+                      height: 1.38,
+                    ),
                   ),
                 ),
               Card(
@@ -3745,7 +4429,12 @@ class _ProfileEditorScreenState extends State<_ProfileEditorScreen> {
                           prefixIcon: Icon(Icons.account_balance_rounded),
                         ),
                         items: kUniversities
-                            .map((u) => DropdownMenuItem(value: u, child: Text(u, overflow: TextOverflow.ellipsis)))
+                            .map(
+                              (u) => DropdownMenuItem(
+                                value: u,
+                                child: Text(u, overflow: TextOverflow.ellipsis),
+                              ),
+                            )
                             .toList(),
                         onChanged: (v) => setState(() => _uni = v ?? _uni),
                       ),
@@ -3758,7 +4447,12 @@ class _ProfileEditorScreenState extends State<_ProfileEditorScreen> {
                           prefixIcon: Icon(Icons.school_outlined),
                         ),
                         items: kDepartments
-                            .map((d) => DropdownMenuItem(value: d, child: Text(d, overflow: TextOverflow.ellipsis)))
+                            .map(
+                              (d) => DropdownMenuItem(
+                                value: d,
+                                child: Text(d, overflow: TextOverflow.ellipsis),
+                              ),
+                            )
                             .toList(),
                         onChanged: (v) => setState(() => _dept = v ?? _dept),
                       ),
@@ -3770,7 +4464,12 @@ class _ProfileEditorScreenState extends State<_ProfileEditorScreen> {
                           prefixIcon: Icon(Icons.calendar_today_rounded),
                         ),
                         items: kSemesters
-                            .map((s) => DropdownMenuItem(value: s, child: Text('Semester $s')))
+                            .map(
+                              (s) => DropdownMenuItem(
+                                value: s,
+                                child: Text('Semester $s'),
+                              ),
+                            )
                             .toList(),
                         onChanged: (v) => setState(() => _sem = v ?? _sem),
                       ),
@@ -3779,8 +4478,10 @@ class _ProfileEditorScreenState extends State<_ProfileEditorScreen> {
                         controller: _workExp,
                         maxLines: 2,
                         decoration: const InputDecoration(
-                          labelText: 'Work Experience / Internships / Past Projects',
-                          hintText: 'e.g. 3-month Flutter Intern at Systems Ltd; shipped 2 Play Store apps...',
+                          labelText:
+                              'Work Experience / Internships / Past Projects',
+                          hintText:
+                              'e.g. 3-month Flutter Intern at Systems Ltd; shipped 2 Play Store apps...',
                           prefixIcon: Icon(Icons.work_outline_rounded),
                         ),
                       ),
@@ -3822,7 +4523,9 @@ class _ProfileEditorScreenState extends State<_ProfileEditorScreen> {
                         label: Text(
                           saving
                               ? 'Saving...'
-                              : (widget.isInitialSetup ? 'Save Profile & Enter TeamUp' : 'Save Changes'),
+                              : (widget.isInitialSetup
+                                    ? 'Save Profile & Enter TeamUp'
+                                    : 'Save Changes'),
                         ),
                       ),
                     ],
@@ -3855,7 +4558,10 @@ class _ChipSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+        Text(
+          title,
+          style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+        ),
         const SizedBox(height: 8),
         Wrap(
           spacing: 6,
@@ -3865,7 +4571,9 @@ class _ChipSection extends StatelessWidget {
             return FilterChip(
               selectedColor: AppTokens.jetBlack,
               checkmarkColor: Colors.white,
-              backgroundColor: p.isDark ? p.neutralTint : Colors.white.withValues(alpha: 0.85),
+              backgroundColor: p.isDark
+                  ? p.neutralTint
+                  : Colors.white.withValues(alpha: 0.85),
               label: Text(
                 o,
                 style: TextStyle(
@@ -3905,7 +4613,9 @@ Future<void> _showStudentDetailSheet(
   MatchResult? match,
 ) async {
   final p = AppPalette.of(context);
-  final hasPending = context.read<RequestsController>().hasPendingTo(student.id);
+  final hasPending = context.read<RequestsController>().hasPendingTo(
+    student.id,
+  );
 
   await showModalBottomSheet<void>(
     context: context,
@@ -3932,7 +4642,11 @@ Future<void> _showStudentDetailSheet(
           ),
           Row(
             children: [
-              GradientAvatar(name: student.name, initials: student.initials, radius: 28),
+              GradientAvatar(
+                name: student.name,
+                initials: student.initials,
+                radius: 28,
+              ),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -3940,16 +4654,25 @@ Future<void> _showStudentDetailSheet(
                   children: [
                     Text(
                       student.name,
-                      style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 19),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 19,
+                      ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       '${student.university} • ${student.department}',
-                      style: TextStyle(fontSize: 13, color: p.onSurfaceSecondary),
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: p.onSurfaceSecondary,
+                      ),
                     ),
                     Text(
                       'Semester ${student.semester} • ${student.projectType}',
-                      style: TextStyle(fontSize: 12.5, color: p.onSurfaceSecondary),
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: p.onSurfaceSecondary,
+                      ),
                     ),
                   ],
                 ),
@@ -3962,7 +4685,11 @@ Future<void> _showStudentDetailSheet(
             const SizedBox(height: 16),
             Text(
               'WORK EXPERIENCE & PROJECTS',
-              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 11, color: p.onSurfaceSecondary),
+              style: TextStyle(
+                fontWeight: FontWeight.w800,
+                fontSize: 11,
+                color: p.onSurfaceSecondary,
+              ),
             ),
             const SizedBox(height: 6),
             Container(
@@ -3972,23 +4699,37 @@ Future<void> _showStudentDetailSheet(
                 borderRadius: BorderRadius.circular(AppTokens.radiusMd),
                 border: Border.all(color: p.border),
               ),
-              child: Text(student.workExperience, style: const TextStyle(fontSize: 13.5, height: 1.4)),
+              child: Text(
+                student.workExperience,
+                style: const TextStyle(fontSize: 13.5, height: 1.4),
+              ),
             ),
           ],
           if (student.bio.isNotEmpty) ...[
             const SizedBox(height: 14),
             Text(
               'BIO',
-              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 11, color: p.onSurfaceSecondary),
+              style: TextStyle(
+                fontWeight: FontWeight.w800,
+                fontSize: 11,
+                color: p.onSurfaceSecondary,
+              ),
             ),
             const SizedBox(height: 4),
-            Text(student.bio, style: const TextStyle(fontSize: 13.5, height: 1.4)),
+            Text(
+              student.bio,
+              style: const TextStyle(fontSize: 13.5, height: 1.4),
+            ),
           ],
           if (match != null && match.reasons.isNotEmpty) ...[
             const SizedBox(height: 16),
             Text(
               'WHY YOU MATCH (${match.score}%)',
-              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 11, color: p.onSurfaceSecondary),
+              style: TextStyle(
+                fontWeight: FontWeight.w800,
+                fontSize: 11,
+                color: p.onSurfaceSecondary,
+              ),
             ),
             const SizedBox(height: 6),
             for (final r in match.reasons)
@@ -3996,9 +4737,15 @@ Future<void> _showStudentDetailSheet(
                 padding: const EdgeInsets.only(bottom: 4),
                 child: Row(
                   children: [
-                    Icon(Icons.check_circle_rounded, size: 15, color: p.onSuccessTint),
+                    Icon(
+                      Icons.check_circle_rounded,
+                      size: 15,
+                      color: p.onSuccessTint,
+                    ),
                     const SizedBox(width: 8),
-                    Expanded(child: Text(r, style: const TextStyle(fontSize: 13))),
+                    Expanded(
+                      child: Text(r, style: const TextStyle(fontSize: 13)),
+                    ),
                   ],
                 ),
               ),
@@ -4006,27 +4753,43 @@ Future<void> _showStudentDetailSheet(
           const SizedBox(height: 16),
           Text(
             'TECHNICAL & SOFT SKILLS',
-            style: TextStyle(fontWeight: FontWeight.w800, fontSize: 11, color: p.onSurfaceSecondary),
+            style: TextStyle(
+              fontWeight: FontWeight.w800,
+              fontSize: 11,
+              color: p.onSurfaceSecondary,
+            ),
           ),
           const SizedBox(height: 6),
           Wrap(
             spacing: 6,
             runSpacing: 6,
             children: student.skills
-                .map((s) => Chip(label: Text(s), visualDensity: VisualDensity.compact))
+                .map(
+                  (s) => Chip(
+                    label: Text(s),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                )
                 .toList(),
           ),
           const SizedBox(height: 14),
           Text(
             'INTERESTS & AVAILABILITY',
-            style: TextStyle(fontWeight: FontWeight.w800, fontSize: 11, color: p.onSurfaceSecondary),
+            style: TextStyle(
+              fontWeight: FontWeight.w800,
+              fontSize: 11,
+              color: p.onSurfaceSecondary,
+            ),
           ),
           const SizedBox(height: 6),
           Wrap(
             spacing: 6,
             runSpacing: 6,
             children: [
-              ...student.interests.map((i) => Chip(label: Text(i), visualDensity: VisualDensity.compact)),
+              ...student.interests.map(
+                (i) =>
+                    Chip(label: Text(i), visualDensity: VisualDensity.compact),
+              ),
               ...student.availability.map(
                 (a) => Chip(
                   avatar: const Icon(Icons.schedule_rounded, size: 14),
@@ -4044,8 +4807,12 @@ Future<void> _showStudentDetailSheet(
                     Navigator.pop(ctx);
                     _showSendRequestDialog(context, student);
                   },
-            icon: Icon(hasPending ? Icons.hourglass_top_rounded : Icons.send_rounded),
-            label: Text(hasPending ? 'Request Already Pending' : 'Send Team Invitation'),
+            icon: Icon(
+              hasPending ? Icons.hourglass_top_rounded : Icons.send_rounded,
+            ),
+            label: Text(
+              hasPending ? 'Request Already Pending' : 'Send Team Invitation',
+            ),
           ),
         ],
       ),
@@ -4056,11 +4823,27 @@ Future<void> _showStudentDetailSheet(
 Future<void> _showMatchFormulaSheet(BuildContext context) async {
   final p = AppPalette.of(context);
   const rows = [
-    ('Skill Fit', '40 pts', 'Overlap between candidate skills & your active project\'s required skills + open roles'),
-    ('Shared Interests', '25 pts', 'Jaccard similarity (∩ ÷ ∪) between project domains & student interests'),
+    (
+      'Skill Fit',
+      '40 pts',
+      'Overlap between candidate skills & your active project\'s required skills + open roles',
+    ),
+    (
+      'Shared Interests',
+      '25 pts',
+      'Jaccard similarity (∩ ÷ ∪) between project domains & student interests',
+    ),
     ('Project Type', '15 pts', 'Same project type (FYP or Semester Project)'),
-    ('Availability', '10 pts', 'Overlapping weekly slots ("Flexible" matches every schedule)'),
-    ('Semester Closeness', '10 pts', 'Same semester = 10 pts, ±1 semester = 6 pts, otherwise = 2 pts'),
+    (
+      'Availability',
+      '10 pts',
+      'Overlapping weekly slots ("Flexible" matches every schedule)',
+    ),
+    (
+      'Semester Closeness',
+      '10 pts',
+      'Same semester = 10 pts, ±1 semester = 6 pts, otherwise = 2 pts',
+    ),
   ];
   await showModalBottomSheet<void>(
     context: context,
@@ -4116,8 +4899,20 @@ Future<void> _showMatchFormulaSheet(BuildContext context) async {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(r.$1, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
-                        Text(r.$3, style: TextStyle(fontSize: 12, color: p.onSurfaceSecondary)),
+                        Text(
+                          r.$1,
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w700,
+                            fontSize: 13,
+                          ),
+                        ),
+                        Text(
+                          r.$3,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: p.onSurfaceSecondary,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -4168,9 +4963,14 @@ Future<void> _showCreateProjectDialog(BuildContext context) async {
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   initialValue: projectType,
-                  decoration: const InputDecoration(labelText: 'Project Type *'),
-                  items: kProjectTypes.map((t) => DropdownMenuItem(value: t, child: Text(t))).toList(),
-                  onChanged: (v) => setDialogState(() => projectType = v ?? projectType),
+                  decoration: const InputDecoration(
+                    labelText: 'Project Type *',
+                  ),
+                  items: kProjectTypes
+                      .map((t) => DropdownMenuItem(value: t, child: Text(t)))
+                      .toList(),
+                  onChanged: (v) =>
+                      setDialogState(() => projectType = v ?? projectType),
                 ),
                 const SizedBox(height: 12),
                 TextField(
@@ -4178,40 +4978,42 @@ Future<void> _showCreateProjectDialog(BuildContext context) async {
                   maxLines: 3,
                   decoration: const InputDecoration(
                     labelText: 'Project Description & Goals',
-                    hintText: 'Describe what you are building and what kind of teammates you need...',
+                    hintText:
+                        'Describe what you are building and what kind of teammates you need...',
                   ),
                 ),
                 const SizedBox(height: 14),
-                const Text('Open Roles Needed:', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                const Text(
+                  'Open Roles Needed:',
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                ),
                 const SizedBox(height: 6),
                 Wrap(
                   spacing: 6,
                   runSpacing: 6,
-                  children: kRoles
-                      .map((r) {
-                        final isSel = roles.contains(r);
-                        return FilterChip(
-                          selectedColor: AppTokens.jetBlack,
-                          checkmarkColor: Colors.white,
-                          label: Text(
-                            r,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: isSel ? FontWeight.w700 : FontWeight.w500,
-                              color: isSel ? Colors.white : null,
-                            ),
-                          ),
-                          selected: isSel,
-                          onSelected: (sel) => setDialogState(() {
-                            if (sel) {
-                              roles.add(r);
-                            } else {
-                              roles.remove(r);
-                            }
-                          }),
-                        );
-                      })
-                      .toList(),
+                  children: kRoles.map((r) {
+                    final isSel = roles.contains(r);
+                    return FilterChip(
+                      selectedColor: AppTokens.jetBlack,
+                      checkmarkColor: Colors.white,
+                      label: Text(
+                        r,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: isSel ? FontWeight.w700 : FontWeight.w500,
+                          color: isSel ? Colors.white : null,
+                        ),
+                      ),
+                      selected: isSel,
+                      onSelected: (sel) => setDialogState(() {
+                        if (sel) {
+                          roles.add(r);
+                        } else {
+                          roles.remove(r);
+                        }
+                      }),
+                    );
+                  }).toList(),
                 ),
                 const SizedBox(height: 14),
                 const Text(
@@ -4222,83 +5024,87 @@ Future<void> _showCreateProjectDialog(BuildContext context) async {
                 Wrap(
                   spacing: 6,
                   runSpacing: 6,
-                  children: kSkills
-                      .map((s) {
-                        final isSel = reqSkills.contains(s);
-                        return FilterChip(
-                          selectedColor: AppTokens.jetBlack,
-                          checkmarkColor: Colors.white,
-                          label: Text(
-                            s,
-                            style: TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: isSel ? FontWeight.w700 : FontWeight.w500,
-                              color: isSel ? Colors.white : null,
-                            ),
-                          ),
-                          selected: isSel,
-                          onSelected: (sel) => setDialogState(() {
-                            if (sel) {
-                              reqSkills.add(s);
-                            } else {
-                              reqSkills.remove(s);
-                            }
-                          }),
-                        );
-                      })
-                      .toList(),
+                  children: kSkills.map((s) {
+                    final isSel = reqSkills.contains(s);
+                    return FilterChip(
+                      selectedColor: AppTokens.jetBlack,
+                      checkmarkColor: Colors.white,
+                      label: Text(
+                        s,
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: isSel ? FontWeight.w700 : FontWeight.w500,
+                          color: isSel ? Colors.white : null,
+                        ),
+                      ),
+                      selected: isSel,
+                      onSelected: (sel) => setDialogState(() {
+                        if (sel) {
+                          reqSkills.add(s);
+                        } else {
+                          reqSkills.remove(s);
+                        }
+                      }),
+                    );
+                  }).toList(),
                 ),
                 const SizedBox(height: 14),
-                const Text('Project Domains / Interests:', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                const Text(
+                  'Project Domains / Interests:',
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                ),
                 const SizedBox(height: 6),
                 Wrap(
                   spacing: 6,
                   runSpacing: 6,
-                  children: kInterests
-                      .map((d) {
-                        final isSel = domains.contains(d);
-                        return FilterChip(
-                          selectedColor: AppTokens.jetBlack,
-                          checkmarkColor: Colors.white,
-                          label: Text(
-                            d,
-                            style: TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: isSel ? FontWeight.w700 : FontWeight.w500,
-                              color: isSel ? Colors.white : null,
-                            ),
-                          ),
-                          selected: isSel,
-                          onSelected: (sel) => setDialogState(() {
-                            if (sel) {
-                              domains.add(d);
-                            } else {
-                              domains.remove(d);
-                            }
-                          }),
-                        );
-                      })
-                      .toList(),
+                  children: kInterests.map((d) {
+                    final isSel = domains.contains(d);
+                    return FilterChip(
+                      selectedColor: AppTokens.jetBlack,
+                      checkmarkColor: Colors.white,
+                      label: Text(
+                        d,
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: isSel ? FontWeight.w700 : FontWeight.w500,
+                          color: isSel ? Colors.white : null,
+                        ),
+                      ),
+                      selected: isSel,
+                      onSelected: (sel) => setDialogState(() {
+                        if (sel) {
+                          domains.add(d);
+                        } else {
+                          domains.remove(d);
+                        }
+                      }),
+                    );
+                  }).toList(),
                 ),
               ],
             ),
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancel'),
+          ),
           FilledButton.icon(
             onPressed: () async {
               final err = await context.read<TeamController>().create(
-                    titleCtrl.text,
-                    projectType,
-                    roles.toList(),
-                    description: descCtrl.text,
-                    requiredSkills: reqSkills.toList(),
-                    domainTags: domains.toList(),
-                  );
+                titleCtrl.text,
+                projectType,
+                roles.toList(),
+                description: descCtrl.text,
+                requiredSkills: reqSkills.toList(),
+                domainTags: domains.toList(),
+              );
               if (!ctx.mounted) return;
               if (err != null) {
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(err)));
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(err)));
               } else {
                 Navigator.pop(ctx);
                 ScaffoldMessenger.of(context).showSnackBar(
@@ -4321,9 +5127,12 @@ Future<void> _showCreateProjectDialog(BuildContext context) async {
 
 Future<void> _showApplyToTeamDialog(BuildContext context, Team team) async {
   final me = context.read<ProfileController>().me;
-  final mySkillsText = (me != null && me.skills.isNotEmpty) ? me.skills.take(3).join(', ') : 'relevant skills';
+  final mySkillsText = (me != null && me.skills.isNotEmpty)
+      ? me.skills.take(3).join(', ')
+      : 'relevant skills';
   final msgCtrl = TextEditingController(
-    text: 'Hi! I\'d love to join "${team.title}". I can contribute with $mySkillsText.',
+    text:
+        'Hi! I\'d love to join "${team.title}". I can contribute with $mySkillsText.',
   );
   await showDialog<void>(
     context: context,
@@ -4333,28 +5142,45 @@ Future<void> _showApplyToTeamDialog(BuildContext context, Team team) async {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Open roles: ${team.openRoles.join(', ')}', style: const TextStyle(fontSize: 12.5)),
+          Text(
+            'Open roles: ${team.openRoles.join(', ')}',
+            style: const TextStyle(fontSize: 12.5),
+          ),
           const SizedBox(height: 10),
           TextField(
             controller: msgCtrl,
             maxLines: 3,
             maxLength: kMaxRequestMessage,
-            decoration: const InputDecoration(labelText: 'Application pitch / message'),
+            decoration: const InputDecoration(
+              labelText: 'Application pitch / message',
+            ),
           ),
         ],
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+        TextButton(
+          onPressed: () => Navigator.pop(ctx),
+          child: const Text('Cancel'),
+        ),
         FilledButton.icon(
           onPressed: () async {
-            final err = await context.read<RequestsController>().applyToTeam(team, msgCtrl.text);
+            final err = await context.read<RequestsController>().applyToTeam(
+              team,
+              msgCtrl.text,
+            );
             if (!ctx.mounted) return;
             if (err != null) {
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(err)));
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text(err)));
             } else {
               Navigator.pop(ctx);
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Application sent to "${team.title}"! Check the Requests tab.')),
+                SnackBar(
+                  content: Text(
+                    'Application sent to "${team.title}"! Check the Requests tab.',
+                  ),
+                ),
               );
             }
           },
@@ -4366,7 +5192,10 @@ Future<void> _showApplyToTeamDialog(BuildContext context, Team team) async {
   );
 }
 
-Future<void> _showSendRequestDialog(BuildContext context, Profile target) async {
+Future<void> _showSendRequestDialog(
+  BuildContext context,
+  Profile target,
+) async {
   final activeTeam = context.read<TeamController>().team;
   final msgCtrl = TextEditingController(
     text: activeTeam != null
@@ -4384,13 +5213,21 @@ Future<void> _showSendRequestDialog(BuildContext context, Profile target) async 
         decoration: const InputDecoration(labelText: 'Short message'),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+        TextButton(
+          onPressed: () => Navigator.pop(ctx),
+          child: const Text('Cancel'),
+        ),
         FilledButton(
           onPressed: () async {
-            final err = await context.read<RequestsController>().send(target.id, msgCtrl.text);
+            final err = await context.read<RequestsController>().send(
+              target.id,
+              msgCtrl.text,
+            );
             if (!ctx.mounted) return;
             if (err != null) {
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(err)));
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text(err)));
             } else {
               Navigator.pop(ctx);
               ScaffoldMessenger.of(context).showSnackBar(
@@ -4410,9 +5247,14 @@ Future<void> _confirmCancelRequest(BuildContext context, TeamRequest r) async {
     context: context,
     builder: (ctx) => AlertDialog(
       title: const Text('Cancel Request?'),
-      content: Text('Are you sure you want to cancel your request to ${r.to.name}?'),
+      content: Text(
+        'Are you sure you want to cancel your request to ${r.to.name}?',
+      ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Keep')),
+        TextButton(
+          onPressed: () => Navigator.pop(ctx, false),
+          child: const Text('Keep'),
+        ),
         FilledButton(
           onPressed: () => Navigator.pop(ctx, true),
           child: const Text('Yes, Cancel'),
@@ -4431,7 +5273,9 @@ Future<void> _confirmCancelRequest(BuildContext context, TeamRequest r) async {
 Future<void> _showEditProjectDialog(BuildContext context, Team team) async {
   final titleCtrl = TextEditingController(text: team.title);
   final descCtrl = TextEditingController(text: team.description);
-  String projectType = kProjectTypes.contains(team.projectType) ? team.projectType : 'FYP';
+  String projectType = kProjectTypes.contains(team.projectType)
+      ? team.projectType
+      : 'FYP';
   final Set<String> roles = {...team.openRoles};
   final Set<String> reqSkills = {...team.requiredSkills};
   final Set<String> domains = {...team.domainTags};
@@ -4450,52 +5294,62 @@ Future<void> _showEditProjectDialog(BuildContext context, Team team) async {
               children: [
                 TextField(
                   controller: titleCtrl,
-                  decoration: const InputDecoration(labelText: 'Project Title *'),
+                  decoration: const InputDecoration(
+                    labelText: 'Project Title *',
+                  ),
                 ),
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   initialValue: projectType,
-                  decoration: const InputDecoration(labelText: 'Project Type *'),
-                  items: kProjectTypes.map((t) => DropdownMenuItem(value: t, child: Text(t))).toList(),
-                  onChanged: (v) => setDialogState(() => projectType = v ?? projectType),
+                  decoration: const InputDecoration(
+                    labelText: 'Project Type *',
+                  ),
+                  items: kProjectTypes
+                      .map((t) => DropdownMenuItem(value: t, child: Text(t)))
+                      .toList(),
+                  onChanged: (v) =>
+                      setDialogState(() => projectType = v ?? projectType),
                 ),
                 const SizedBox(height: 12),
                 TextField(
                   controller: descCtrl,
                   maxLines: 3,
-                  decoration: const InputDecoration(labelText: 'Project Description & Goals'),
+                  decoration: const InputDecoration(
+                    labelText: 'Project Description & Goals',
+                  ),
                 ),
                 const SizedBox(height: 14),
-                const Text('Open Roles Needed:', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                const Text(
+                  'Open Roles Needed:',
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                ),
                 const SizedBox(height: 6),
                 Wrap(
                   spacing: 6,
                   runSpacing: 6,
-                  children: kRoles
-                      .map((r) {
-                        final isSel = roles.contains(r);
-                        return FilterChip(
-                          selectedColor: AppTokens.jetBlack,
-                          checkmarkColor: Colors.white,
-                          label: Text(
-                            r,
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: isSel ? FontWeight.w700 : FontWeight.w500,
-                              color: isSel ? Colors.white : null,
-                            ),
-                          ),
-                          selected: isSel,
-                          onSelected: (sel) => setDialogState(() {
-                            if (sel) {
-                              roles.add(r);
-                            } else {
-                              roles.remove(r);
-                            }
-                          }),
-                        );
-                      })
-                      .toList(),
+                  children: kRoles.map((r) {
+                    final isSel = roles.contains(r);
+                    return FilterChip(
+                      selectedColor: AppTokens.jetBlack,
+                      checkmarkColor: Colors.white,
+                      label: Text(
+                        r,
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: isSel ? FontWeight.w700 : FontWeight.w500,
+                          color: isSel ? Colors.white : null,
+                        ),
+                      ),
+                      selected: isSel,
+                      onSelected: (sel) => setDialogState(() {
+                        if (sel) {
+                          roles.add(r);
+                        } else {
+                          roles.remove(r);
+                        }
+                      }),
+                    );
+                  }).toList(),
                 ),
                 const SizedBox(height: 14),
                 const Text(
@@ -4506,88 +5360,96 @@ Future<void> _showEditProjectDialog(BuildContext context, Team team) async {
                 Wrap(
                   spacing: 6,
                   runSpacing: 6,
-                  children: kSkills
-                      .map((s) {
-                        final isSel = reqSkills.contains(s);
-                        return FilterChip(
-                          selectedColor: AppTokens.jetBlack,
-                          checkmarkColor: Colors.white,
-                          label: Text(
-                            s,
-                            style: TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: isSel ? FontWeight.w700 : FontWeight.w500,
-                              color: isSel ? Colors.white : null,
-                            ),
-                          ),
-                          selected: isSel,
-                          onSelected: (sel) => setDialogState(() {
-                            if (sel) {
-                              reqSkills.add(s);
-                            } else {
-                              reqSkills.remove(s);
-                            }
-                          }),
-                        );
-                      })
-                      .toList(),
+                  children: kSkills.map((s) {
+                    final isSel = reqSkills.contains(s);
+                    return FilterChip(
+                      selectedColor: AppTokens.jetBlack,
+                      checkmarkColor: Colors.white,
+                      label: Text(
+                        s,
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: isSel ? FontWeight.w700 : FontWeight.w500,
+                          color: isSel ? Colors.white : null,
+                        ),
+                      ),
+                      selected: isSel,
+                      onSelected: (sel) => setDialogState(() {
+                        if (sel) {
+                          reqSkills.add(s);
+                        } else {
+                          reqSkills.remove(s);
+                        }
+                      }),
+                    );
+                  }).toList(),
                 ),
                 const SizedBox(height: 14),
-                const Text('Project Domains / Interests:', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
+                const Text(
+                  'Project Domains / Interests:',
+                  style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                ),
                 const SizedBox(height: 6),
                 Wrap(
                   spacing: 6,
                   runSpacing: 6,
-                  children: kInterests
-                      .map((d) {
-                        final isSel = domains.contains(d);
-                        return FilterChip(
-                          selectedColor: AppTokens.jetBlack,
-                          checkmarkColor: Colors.white,
-                          label: Text(
-                            d,
-                            style: TextStyle(
-                              fontSize: 11.5,
-                              fontWeight: isSel ? FontWeight.w700 : FontWeight.w500,
-                              color: isSel ? Colors.white : null,
-                            ),
-                          ),
-                          selected: isSel,
-                          onSelected: (sel) => setDialogState(() {
-                            if (sel) {
-                              domains.add(d);
-                            } else {
-                              domains.remove(d);
-                            }
-                          }),
-                        );
-                      })
-                      .toList(),
+                  children: kInterests.map((d) {
+                    final isSel = domains.contains(d);
+                    return FilterChip(
+                      selectedColor: AppTokens.jetBlack,
+                      checkmarkColor: Colors.white,
+                      label: Text(
+                        d,
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: isSel ? FontWeight.w700 : FontWeight.w500,
+                          color: isSel ? Colors.white : null,
+                        ),
+                      ),
+                      selected: isSel,
+                      onSelected: (sel) => setDialogState(() {
+                        if (sel) {
+                          domains.add(d);
+                        } else {
+                          domains.remove(d);
+                        }
+                      }),
+                    );
+                  }).toList(),
                 ),
               ],
             ),
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Cancel')),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Cancel'),
+          ),
           FilledButton.icon(
             onPressed: () async {
               final err = await context.read<TeamController>().updateProject(
-                    team.id,
-                    title: titleCtrl.text,
-                    description: descCtrl.text,
-                    projectType: projectType,
-                    rolesNeeded: roles.toList(),
-                    requiredSkills: reqSkills.toList(),
-                    domainTags: domains.toList(),
-                  );
+                team.id,
+                title: titleCtrl.text,
+                description: descCtrl.text,
+                projectType: projectType,
+                rolesNeeded: roles.toList(),
+                requiredSkills: reqSkills.toList(),
+                domainTags: domains.toList(),
+              );
               if (!ctx.mounted) return;
               if (err != null) {
-                ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(err)));
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(err)));
               } else {
                 Navigator.pop(ctx);
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Project details updated & matches refreshed!')),
+                  const SnackBar(
+                    content: Text(
+                      'Project details updated & matches refreshed!',
+                    ),
+                  ),
                 );
               }
             },
@@ -4600,7 +5462,11 @@ Future<void> _showEditProjectDialog(BuildContext context, Team team) async {
   );
 }
 
-Future<void> _confirmRemoveMember(BuildContext context, Team team, TeamMember member) async {
+Future<void> _confirmRemoveMember(
+  BuildContext context,
+  Team team,
+  TeamMember member,
+) async {
   final ok = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
@@ -4609,7 +5475,10 @@ Future<void> _confirmRemoveMember(BuildContext context, Team team, TeamMember me
         'Remove ${member.profile.name} (${member.role}) from "${team.title}"? Their role will re-open for new candidates.',
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
+        TextButton(
+          onPressed: () => Navigator.pop(ctx, false),
+          child: const Text('Cancel'),
+        ),
         FilledButton(
           style: FilledButton.styleFrom(backgroundColor: AppTokens.error),
           onPressed: () => Navigator.pop(ctx, true),
@@ -4619,12 +5488,19 @@ Future<void> _confirmRemoveMember(BuildContext context, Team team, TeamMember me
     ),
   );
   if (ok == true && context.mounted) {
-    final err = await context.read<TeamController>().removeMember(team.id, member.profile.id);
+    final err = await context.read<TeamController>().removeMember(
+      team.id,
+      member.profile.id,
+    );
     if (err != null && context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(err)));
     } else if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Removed ${member.profile.name} and re-opened ${member.role}.')),
+        SnackBar(
+          content: Text(
+            'Removed ${member.profile.name} and re-opened ${member.role}.',
+          ),
+        ),
       );
     }
   }
@@ -4641,7 +5517,10 @@ Future<void> _confirmLeaveTeam(BuildContext context, Team team) async {
             : 'Are you sure you want to leave "${team.title}"?',
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Stay')),
+        TextButton(
+          onPressed: () => Navigator.pop(ctx, false),
+          child: const Text('Stay'),
+        ),
         FilledButton(
           style: FilledButton.styleFrom(backgroundColor: AppTokens.error),
           onPressed: () => Navigator.pop(ctx, true),

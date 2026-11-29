@@ -1,11 +1,11 @@
 {
-    "name": "teamup",
-    "short_name": "teamup",
+    "name": "TeamUp",
+    "short_name": "TeamUp",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#EDEBE6",
+    "theme_color": "#16151A",
+    "description": "Find balanced university project teammates with a transparent 0-100 skill-matching engine.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -18,22 +18,32 @@ const String kNoInternet = 'No internet connection. Please check your network.';
 /// Converts any thrown object into a friendly [AppException].
 AppException friendlyError(Object e) {
   if (e is AppException) return e;
-  if (e is SocketException || e is TimeoutException || e is HandshakeException) {
+  if (e is SocketException ||
+      e is TimeoutException ||
+      e is HandshakeException) {
     return const AppException(kNoInternet, isNetwork: true);
   }
-  if (e is AuthException) return AppException(_authMessage(e), isNetwork: _looksOffline(e.message));
+  if (e is AuthException) {
+    return AppException(_authMessage(e), isNetwork: _looksOffline(e.message));
+  }
   if (e is PostgrestException) {
     // RPCs raise exceptions whose message is already human readable.
     final msg = e.message;
-    if (_looksOffline(msg)) return const AppException(kNoInternet, isNetwork: true);
+    if (_looksOffline(msg)) {
+      return const AppException(kNoInternet, isNetwork: true);
+    }
     if (e.code == '42501' || msg.contains('row-level security')) {
       return const AppException('You are not allowed to do that.');
     }
     if (e.code == '23505') return const AppException('That already exists.');
-    return AppException(msg.isEmpty ? 'Something went wrong. Please try again.' : msg);
+    return AppException(
+      msg.isEmpty ? 'Something went wrong. Please try again.' : msg,
+    );
   }
   final text = e.toString();
-  if (_looksOffline(text)) return const AppException(kNoInternet, isNetwork: true);
+  if (_looksOffline(text)) {
+    return const AppException(kNoInternet, isNetwork: true);
+  }
   return const AppException('Something went wrong. Please try again.');
 }
 
@@ -54,10 +64,14 @@ bool _looksOffline(String s) {
 String _authMessage(AuthException e) {
   final m = e.message.toLowerCase();
   if (_looksOffline(m) || e is AuthRetryableFetchException) return kNoInternet;
-  if (m.contains('already registered') || m.contains('already exists') || e.code == 'user_already_exists') {
+  if (m.contains('already registered') ||
+      m.contains('already exists') ||
+      e.code == 'user_already_exists') {
     return 'This email is already registered. Try signing in.';
   }
-  if (m.contains('invalid login') || m.contains('invalid credentials') || e.code == 'invalid_credentials') {
+  if (m.contains('invalid login') ||
+      m.contains('invalid credentials') ||
+      e.code == 'invalid_credentials') {
     return 'Incorrect email or password.';
   }
   if (m.contains('email not confirmed')) {
@@ -69,6 +83,8 @@ String _authMessage(AuthException e) {
   if (m.contains('rate limit') || e.statusCode == '429') {
     return 'Too many attempts. Please wait a minute and try again.';
   }
-  if (m.contains('invalid') && m.contains('email')) return 'Please enter a valid email address.';
+  if (m.contains('invalid') && m.contains('email')) {
+    return 'Please enter a valid email address.';
+  }
   return e.message;
 }

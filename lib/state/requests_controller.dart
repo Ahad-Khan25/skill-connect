@@ -23,14 +23,18 @@ class RequestsController extends BaseController {
   List<TeamRequest> get sent => _all.where((r) => r.isSent).toList();
   List<TeamRequest> get received => _all.where((r) => !r.isSent).toList();
 
-  int get pendingReceivedCount => received.where((r) => r.status == RequestStatus.pending).length;
+  int get pendingReceivedCount =>
+      received.where((r) => r.status == RequestStatus.pending).length;
 
   /// True while an accept/reject/cancel/send for this id is in flight.
   bool isBusy(String id) => _busy.contains(id);
 
   /// True if there is already a pending request between me and this student.
-  bool hasPendingTo(String profileId) => _all.any((r) =>
-      r.status == RequestStatus.pending && (r.to.id == profileId || r.from.id == profileId));
+  bool hasPendingTo(String profileId) => _all.any(
+    (r) =>
+        r.status == RequestStatus.pending &&
+        (r.to.id == profileId || r.from.id == profileId),
+  );
 
   /// True if I already have a pending application/invitation for [teamId].
   bool hasPendingForTeam(String teamId) =>
@@ -40,7 +44,9 @@ class RequestsController extends BaseController {
     _uid = uid;
     final cached = _cache.read(uid, CacheKeys.requests);
     if (cached is List) {
-      _all = cached.map((e) => TeamRequest.fromJson(Map<String, dynamic>.from(e as Map))).toList();
+      _all = cached
+          .map((e) => TeamRequest.fromJson(Map<String, dynamic>.from(e as Map)))
+          .toList();
       _setReadyState();
     } else {
       _all = [];
@@ -49,7 +55,8 @@ class RequestsController extends BaseController {
     emit();
   }
 
-  void _setReadyState() => state = _all.isEmpty ? LoadState.empty : LoadState.ready;
+  void _setReadyState() =>
+      state = _all.isEmpty ? LoadState.empty : LoadState.ready;
 
   @override
   Future<void> refresh() async {
@@ -78,7 +85,11 @@ class RequestsController extends BaseController {
       offline = false;
       error = null;
       _setReadyState();
-      await _cache.write(uid, CacheKeys.requests, list.map((r) => r.toJson()).toList());
+      await _cache.write(
+        uid,
+        CacheKeys.requests,
+        list.map((r) => r.toJson()).toList(),
+      );
     } catch (e) {
       final err = friendlyError(e);
       error = err.message;
@@ -92,29 +103,44 @@ class RequestsController extends BaseController {
     emit();
   }
 
-  Future<String?> send(String toProfileId, String message, {String? forTeamId}) async {
+  Future<String?> send(
+    String toProfileId,
+    String message, {
+    String? forTeamId,
+  }) async {
     final v = Validators.requestMessage(message);
     if (v != null) return v;
     final me = _profile.me;
     if (me == null) return 'Please complete your profile first.';
     if (toProfileId == me.id) return 'You cannot send a request to yourself.';
-    if (hasPendingTo(toProfileId)) return 'There is already a pending request with this student.';
-    if (forTeamId == null && (_team.team?.members.any((m) => m.profile.id == toProfileId) ?? false)) {
+    if (hasPendingTo(toProfileId)) {
+      return 'There is already a pending request with this student.';
+    }
+    if (forTeamId == null &&
+        (_team.team?.members.any((m) => m.profile.id == toProfileId) ??
+            false)) {
       return 'This student is already in your active project team.';
     }
     // If forTeamId is provided (e.g. applying to an open team), use it;
     // otherwise if I own the active team, invite them to my active project.
-    final teamId = forTeamId ?? ((_team.team?.iAmOwner ?? false) ? _team.team!.id : null);
-    return _mutate(toProfileId, () => _repo.sendRequest(toProfileId, message.trim(), teamId: teamId));
+    final teamId =
+        forTeamId ?? ((_team.team?.iAmOwner ?? false) ? _team.team!.id : null);
+    return _mutate(
+      toProfileId,
+      () => _repo.sendRequest(toProfileId, message.trim(), teamId: teamId),
+    );
   }
 
   /// Apply to join an open team posted by another student.
   Future<String?> applyToTeam(Team targetTeam, String message) async {
-    final owner = targetTeam.owner?.profile ?? targetTeam.members.firstOrNull?.profile;
+    final owner =
+        targetTeam.owner?.profile ?? targetTeam.members.firstOrNull?.profile;
     if (owner == null) return 'Team owner not found.';
     final me = _profile.me;
     if (me == null) return 'Please complete your profile first.';
-    if (targetTeam.hasMember(me.id)) return 'You are already a member of this team.';
+    if (targetTeam.hasMember(me.id)) {
+      return 'You are already a member of this team.';
+    }
     if (hasPendingForTeam(targetTeam.id) || hasPendingTo(owner.id)) {
       return 'You already have a pending application for this team.';
     }
@@ -124,11 +150,17 @@ class RequestsController extends BaseController {
   Future<String?> accept(String id) =>
       _mutate(id, () => _repo.acceptRequest(id), refreshTeam: true);
 
-  Future<String?> reject(String id) => _mutate(id, () => _repo.rejectRequest(id));
+  Future<String?> reject(String id) =>
+      _mutate(id, () => _repo.rejectRequest(id));
 
-  Future<String?> cancel(String id) => _mutate(id, () => _repo.cancelRequest(id));
+  Future<String?> cancel(String id) =>
+      _mutate(id, () => _repo.cancelRequest(id));
 
-  Future<String?> _mutate(String key, Future<void> Function() op, {bool refreshTeam = false}) async {
+  Future<String?> _mutate(
+    String key,
+    Future<void> Function() op, {
+    bool refreshTeam = false,
+  }) async {
     if (_busy.contains(key)) return 'Please wait…';
     _busy.add(key);
     emit();

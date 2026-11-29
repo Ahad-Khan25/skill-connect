@@ -69,7 +69,11 @@ class MatchController extends BaseController {
     if (me == null) {
       matches = [];
       _byId = {};
-      state = _profile.state == LoadState.error ? LoadState.error : (_profile.state == LoadState.loading ? LoadState.loading : LoadState.empty);
+      state = _profile.state == LoadState.error
+          ? LoadState.error
+          : (_profile.state == LoadState.loading
+                ? LoadState.loading
+                : LoadState.empty);
       emit();
       return;
     }

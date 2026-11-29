@@ -9,7 +9,8 @@ class CacheStore {
   CacheStore._(this._prefs);
   final SharedPreferences _prefs;
 
-  static Future<CacheStore> create() async => CacheStore._(await SharedPreferences.getInstance());
+  static Future<CacheStore> create() async =>
+      CacheStore._(await SharedPreferences.getInstance());
 
   static const _prefix = 'teamup_cache';
 
@@ -34,10 +35,14 @@ class CacheStore {
     }
   }
 
-  bool has(String userId, String name) => _prefs.containsKey(_key(userId, name));
+  bool has(String userId, String name) =>
+      _prefs.containsKey(_key(userId, name));
 
   Future<void> clearUser(String userId) async {
-    final keys = _prefs.getKeys().where((k) => k.startsWith('$_prefix:$userId:')).toList();
+    final keys = _prefs
+        .getKeys()
+        .where((k) => k.startsWith('$_prefix:$userId:'))
+        .toList();
     for (final k in keys) {
       await _prefs.remove(k);
     }

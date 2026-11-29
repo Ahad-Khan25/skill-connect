@@ -31,14 +31,18 @@ class Validators {
   static String? requestMessage(String? v) {
     final s = (v ?? '').trim();
     if (s.isEmpty) return 'Please write a short message';
-    if (s.length > kMaxRequestMessage) return 'Message is too long (max $kMaxRequestMessage)';
+    if (s.length > kMaxRequestMessage) {
+      return 'Message is too long (max $kMaxRequestMessage)';
+    }
     return null;
   }
 
   static String? teamTitle(String? v) {
     final s = (v ?? '').trim();
     if (s.isEmpty) return 'Please enter a team / project title';
-    if (s.length > kMaxTeamTitle) return 'Title is too long (max $kMaxTeamTitle)';
+    if (s.length > kMaxTeamTitle) {
+      return 'Title is too long (max $kMaxTeamTitle)';
+    }
     return null;
   }
 

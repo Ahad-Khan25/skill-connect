@@ -1,0 +1,28 @@
+# Normalize line endings: LF in the repository, native in the working copy.
+* text=auto eol=lf
+
+# Keep shell scripts and Gradle wrappers LF even on Windows checkouts.
+*.sh        text eol=lf
+gradlew     text eol=lf
+
+# Windows-only scripts stay CRLF.
+*.bat       text eol=crlf
+*.cmd       text eol=crlf
+gradlew.bat text eol=crlf
+
+# Binary assets: never diff or convert.
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.ttf  binary
+*.otf  binary
+*.woff  binary
+*.woff2 binary
+*.jar  binary
+*.keystore binary
+*.jks  binary
+
+# Treat generated/lock files as non-diffable noise in PR reviews.
+pubspec.lock -diff

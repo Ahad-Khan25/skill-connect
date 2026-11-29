@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" width="112" height="112" role="img" aria-label="TeamUp constellation logo">
+  <title>TeamUp</title>
+  <defs>
+    <!-- Edge gradients (violet -> gold), matching _SkillConnectConstellationPainter -->
+    <linearGradient id="e01" gradientUnits="userSpaceOnUse" x1="22.4" y1="15.68" x2="62.72" y2="33.6">
+      <stop offset="0" stop-color="#5D52F2"/><stop offset="1" stop-color="#F7BE32"/>
+    </linearGradient>
+    <linearGradient id="e02" gradientUnits="userSpaceOnUse" x1="22.4" y1="33.6" x2="94.08" y2="56">
+      <stop offset="0" stop-color="#5D52F2"/><stop offset="1" stop-color="#F7BE32"/>
+    </linearGradient>
+    <linearGradient id="e03" gradientUnits="userSpaceOnUse" x1="22.4" y1="33.6" x2="62.72" y2="96.32">
+      <stop offset="0" stop-color="#5D52F2"/><stop offset="1" stop-color="#473EB8"/>
+    </linearGradient>
+    <linearGradient id="e04" gradientUnits="userSpaceOnUse" x1="22.4" y1="33.6" x2="22.4" y2="80.64">
+      <stop offset="0" stop-color="#5D52F2"/><stop offset="1" stop-color="#473EB8"/>
+    </linearGradient>
+    <linearGradient id="e13" gradientUnits="userSpaceOnUse" x1="62.72" y1="15.68" x2="62.72" y2="96.32">
+      <stop offset="0" stop-color="#F7BE32"/><stop offset="1" stop-color="#473EB8"/>
+    </linearGradient>
+    <linearGradient id="e14" gradientUnits="userSpaceOnUse" x1="22.4" y1="15.68" x2="62.72" y2="80.64">
+      <stop offset="0" stop-color="#F7BE32"/><stop offset="1" stop-color="#473EB8"/>
+    </linearGradient>
+    <linearGradient id="e23" gradientUnits="userSpaceOnUse" x1="62.72" y1="56" x2="94.08" y2="96.32">
+      <stop offset="0" stop-color="#F7BE32"/><stop offset="1" stop-color="#473EB8"/>
+    </linearGradient>
+    <linearGradient id="e24" gradientUnits="userSpaceOnUse" x1="22.4" y1="56" x2="94.08" y2="80.64">
+      <stop offset="0" stop-color="#F7BE32"/><stop offset="1" stop-color="#473EB8"/>
+    </linearGradient>
+
+    <!-- Node fills -->
+    <radialGradient id="goldNode" cx="35%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#FFDF70"/><stop offset="1" stop-color="#F4B41A"/>
+    </radialGradient>
+    <radialGradient id="violetNode" cx="35%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#7B72FF"/><stop offset="1" stop-color="#493EC4"/>
+    </radialGradient>
+
+    <!-- Ambient glow haloes -->
+    <radialGradient id="goldGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F7BE32" stop-opacity="0.38"/>
+      <stop offset="0.55" stop-color="#F7BE32" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#F7BE32" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="violetGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#5D52F2" stop-opacity="0.22"/>
+      <stop offset="0.55" stop-color="#5D52F2" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#5D52F2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- 10 interconnecting edges: the complete K5 graph -->
+  <g stroke-width="5.5" stroke-linecap="round" fill="none">
+    <line x1="22.4"  y1="33.6"  x2="62.72" y2="15.68" stroke="url(#e01)"/>
+    <line x1="22.4"  y1="33.6"  x2="94.08" y2="56"    stroke="url(#e02)"/>
+    <line x1="22.4"  y1="33.6"  x2="62.72" y2="96.32" stroke="url(#e03)"/>
+    <line x1="22.4"  y1="33.6"  x2="22.4"  y2="80.64" stroke="url(#e04)"/>
+    <line x1="62.72" y1="15.68" x2="94.08" y2="56"    stroke="#F7BE32"/>
+    <line x1="62.72" y1="15.68" x2="62.72" y2="96.32" stroke="url(#e13)"/>
+    <line x1="62.72" y1="15.68" x2="22.4"  y2="80.64" stroke="url(#e14)"/>
+    <line x1="94.08" y1="56"    x2="62.72" y2="96.32" stroke="url(#e23)"/>
+    <line x1="94.08" y1="56"    x2="22.4"  y2="80.64" stroke="url(#e24)"/>
+    <line x1="62.72" y1="96.32" x2="22.4"  y2="80.64" stroke="#473EB8"/>
+  </g>
+
+  <!-- Glow haloes -->
+  <g>
+    <circle cx="22.4"  cy="33.6"  r="24" fill="url(#violetGlow)"/>
+    <circle cx="62.72" cy="15.68" r="24" fill="url(#goldGlow)"/>
+    <circle cx="94.08" cy="56"    r="24" fill="url(#goldGlow)"/>
+    <circle cx="62.72" cy="96.32" r="24" fill="url(#violetGlow)"/>
+    <circle cx="22.4"  cy="80.64" r="24" fill="url(#violetGlow)"/>
+  </g>
+
+  <!-- 5 nodes: 2 glowing gold + 3 indigo/violet -->
+  <g>
+    <circle cx="22.4"  cy="33.6"  r="11.76" fill="url(#violetNode)"/>
+    <circle cx="62.72" cy="15.68" r="11.76" fill="url(#goldNode)"/>
+    <circle cx="94.08" cy="56"    r="11.76" fill="url(#goldNode)"/>
+    <circle cx="62.72" cy="96.32" r="11.76" fill="url(#violetNode)"/>
+    <circle cx="22.4"  cy="80.64" r="11.76" fill="url(#violetNode)"/>
+  </g>
+</svg>

@@ -29,7 +29,9 @@ class AuthController extends ChangeNotifier {
 
   /// Call once at startup.
   void init() {
-    status = _repo.currentUserId != null ? AuthStatus.signedIn : AuthStatus.signedOut;
+    status = _repo.currentUserId != null
+        ? AuthStatus.signedIn
+        : AuthStatus.signedOut;
     _sub = _repo.authChanges.listen((signedIn) {
       final s = signedIn ? AuthStatus.signedIn : AuthStatus.signedOut;
       if (s != status) {
@@ -41,13 +43,18 @@ class AuthController extends ChangeNotifier {
   }
 
   Future<String?> signUp(String name, String email, String password) async {
-    final v = Validators.name(name) ?? Validators.email(email) ?? Validators.password(password);
+    final v =
+        Validators.name(name) ??
+        Validators.email(email) ??
+        Validators.password(password);
     if (v != null) return _fail(v);
     _setBusy(true);
     try {
       final hasSession = await _repo.signUp(name, email, password);
       if (!hasSession) {
-        return _fail('Account created! Please confirm your email, then sign in.');
+        return _fail(
+          'Account created! Please confirm your email, then sign in.',
+        );
       }
       status = AuthStatus.signedIn;
       error = null;
@@ -60,7 +67,9 @@ class AuthController extends ChangeNotifier {
   }
 
   Future<String?> signIn(String email, String password) async {
-    final v = Validators.email(email) ?? (password.isEmpty ? 'Please enter your password' : null);
+    final v =
+        Validators.email(email) ??
+        (password.isEmpty ? 'Please enter your password' : null);
     if (v != null) return _fail(v);
     _setBusy(true);
     try {

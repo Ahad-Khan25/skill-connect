@@ -18,17 +18,19 @@ class FakeRepository implements Repository {
     _profiles.addAll(kSampleProfiles.map((p) => p.copyWith()));
     for (final t in buildSampleOpenTeams()) {
       final ownerId = t.owner?.profile.id ?? t.members.first.profile.id;
-      _teams.add(_Team(
-        id: t.id,
-        ownerId: ownerId,
-        title: t.title,
-        description: t.description,
-        projectType: t.projectType,
-        rolesNeeded: List.of(t.openRoles),
-        requiredSkills: List.of(t.requiredSkills),
-        domainTags: List.of(t.domainTags),
-        members: t.members.map((m) => _Member(m.profile.id, m.role)).toList(),
-      ));
+      _teams.add(
+        _Team(
+          id: t.id,
+          ownerId: ownerId,
+          title: t.title,
+          description: t.description,
+          projectType: t.projectType,
+          rolesNeeded: List.of(t.openRoles),
+          requiredSkills: List.of(t.requiredSkills),
+          domainTags: List.of(t.domainTags),
+          members: t.members.map((m) => _Member(m.profile.id, m.role)).toList(),
+        ),
+      );
     }
   }
 
@@ -56,11 +58,14 @@ class FakeRepository implements Repository {
   @override
   Stream<bool> get authChanges => _auth.stream;
 
-  Profile? get _me => _profiles.where((p) => p.userId != null && p.userId == _uid).firstOrNull;
+  Profile? get _me =>
+      _profiles.where((p) => p.userId != null && p.userId == _uid).firstOrNull;
 
   Profile _requireMe() {
     final me = _me;
-    if (me == null) throw const AppException('Please complete your profile first.');
+    if (me == null) {
+      throw const AppException('Please complete your profile first.');
+    }
     return me;
   }
 
@@ -70,7 +75,9 @@ class FakeRepository implements Repository {
     await _delay();
     final e = email.trim().toLowerCase();
     if (_passwords.containsKey(e) || e == 'demo@teamup.app') {
-      throw const AppException('This email is already registered. Try signing in.');
+      throw const AppException(
+        'This email is already registered. Try signing in.',
+      );
     }
     _passwords[e] = password;
     _uid = 'user-$e';
@@ -107,8 +114,10 @@ class FakeRepository implements Repository {
         interests: ['Mobile Apps', 'AI', 'Health Tech'],
         skillsNeeded: ['UI/UX Design', 'Figma'],
         availability: ['Evenings', 'Weekends'],
-        workExperience: 'Flutter Mobile App Intern at Systems Ltd (Summer 2025); GDSC Mobile Lead.',
-        bio: 'Full-stack Flutter developer building AI & healthcare mobile solutions.',
+        workExperience:
+            'Flutter Mobile App Intern at Systems Ltd (Summer 2025); GDSC Mobile Lead.',
+        bio:
+            'Full-stack Flutter developer building AI & healthcare mobile solutions.',
       );
       _profiles.add(me);
       _seedForNewProfile(me);
@@ -136,11 +145,21 @@ class FakeRepository implements Repository {
     await _delay();
     final existing = _me;
     if (existing != null) {
-      final updated = p.copyWith(id: existing.id, userId: _uid, email: _email, isMe: false);
+      final updated = p.copyWith(
+        id: existing.id,
+        userId: _uid,
+        email: _email,
+        isMe: false,
+      );
       _profiles[_profiles.indexOf(existing)] = updated;
       return updated.copyWith(isMe: true);
     }
-    final created = p.copyWith(id: _id(), userId: _uid, email: _email, isMe: false);
+    final created = p.copyWith(
+      id: _id(),
+      userId: _uid,
+      email: _email,
+      isMe: false,
+    );
     _profiles.add(created);
     _seedForNewProfile(created); // mirrors the DB trigger
     return created.copyWith(isMe: true);
@@ -149,21 +168,25 @@ class FakeRepository implements Repository {
   void _seedForNewProfile(Profile me) {
     final senders = [sampleId(3), sampleId(4), sampleId(5)];
     for (var i = 0; i < senders.length; i++) {
-      _requests.add(_Req(
-        id: _id(),
-        from: senders[i],
-        to: me.id,
-        message: kSampleRequestMessages[i],
-        status: RequestStatus.pending,
-        createdAt: DateTime.now().subtract(Duration(hours: i + 1)),
-      ));
+      _requests.add(
+        _Req(
+          id: _id(),
+          from: senders[i],
+          to: me.id,
+          message: kSampleRequestMessages[i],
+          status: RequestStatus.pending,
+          createdAt: DateTime.now().subtract(Duration(hours: i + 1)),
+        ),
+      );
     }
   }
 
   @override
   Future<List<Profile>> fetchProfiles() async {
     await _delay();
-    return _profiles.map((p) => p.copyWith(isMe: p.userId != null && p.userId == _uid)).toList();
+    return _profiles
+        .map((p) => p.copyWith(isMe: p.userId != null && p.userId == _uid))
+        .toList();
   }
 
   Profile _p(String id) => _profiles.firstWhere((p) => p.id == id);
@@ -172,49 +195,75 @@ class FakeRepository implements Repository {
   @override
   Future<List<TeamRequest>> fetchRequests(String myProfileId) async {
     await _delay();
-    final list = _requests
-        .where((r) => r.status != RequestStatus.cancelled && (r.from == myProfileId || r.to == myProfileId))
-        .map((r) {
-          final t = r.teamId != null ? _teams.where((x) => x.id == r.teamId).firstOrNull : null;
-          return TeamRequest(
-            id: r.id,
-            from: _p(r.from).copyWith(isMe: r.from == myProfileId),
-            to: _p(r.to).copyWith(isMe: r.to == myProfileId),
-            message: r.message,
-            status: r.status,
-            createdAt: r.createdAt,
-            isSent: r.from == myProfileId,
-            teamId: r.teamId,
-            teamTitle: t?.title,
-          );
-        })
-        .toList()
-      ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
+    final list =
+        _requests
+            .where(
+              (r) =>
+                  r.status != RequestStatus.cancelled &&
+                  (r.from == myProfileId || r.to == myProfileId),
+            )
+            .map((r) {
+              final t = r.teamId != null
+                  ? _teams.where((x) => x.id == r.teamId).firstOrNull
+                  : null;
+              return TeamRequest(
+                id: r.id,
+                from: _p(r.from).copyWith(isMe: r.from == myProfileId),
+                to: _p(r.to).copyWith(isMe: r.to == myProfileId),
+                message: r.message,
+                status: r.status,
+                createdAt: r.createdAt,
+                isSent: r.from == myProfileId,
+                teamId: r.teamId,
+                teamTitle: t?.title,
+              );
+            })
+            .toList()
+          ..sort((a, b) => b.createdAt.compareTo(a.createdAt));
     return list;
   }
 
   @override
-  Future<void> sendRequest(String toProfileId, String message, {String? teamId}) async {
+  Future<void> sendRequest(
+    String toProfileId,
+    String message, {
+    String? teamId,
+  }) async {
     await _delay();
     final me = _requireMe();
     final msg = message.trim();
-    if (toProfileId == me.id) throw const AppException('You cannot send a request to yourself.');
+    if (toProfileId == me.id) {
+      throw const AppException('You cannot send a request to yourself.');
+    }
     if (msg.isEmpty) throw const AppException('Please write a short message.');
-    if (msg.length > kMaxRequestMessage) throw const AppException('Message is too long (max 200).');
-    if (!_profiles.any((p) => p.id == toProfileId)) throw const AppException('Student not found.');
-    final dup = _requests.any((r) =>
-        r.status == RequestStatus.pending &&
-        ((r.from == me.id && r.to == toProfileId) || (r.from == toProfileId && r.to == me.id)));
-    if (dup) throw const AppException('There is already a pending request with this student.');
-    _requests.add(_Req(
-      id: _id(),
-      from: me.id,
-      to: toProfileId,
-      message: msg,
-      status: RequestStatus.pending,
-      createdAt: DateTime.now(),
-      teamId: teamId,
-    ));
+    if (msg.length > kMaxRequestMessage) {
+      throw const AppException('Message is too long (max 200).');
+    }
+    if (!_profiles.any((p) => p.id == toProfileId)) {
+      throw const AppException('Student not found.');
+    }
+    final dup = _requests.any(
+      (r) =>
+          r.status == RequestStatus.pending &&
+          ((r.from == me.id && r.to == toProfileId) ||
+              (r.from == toProfileId && r.to == me.id)),
+    );
+    if (dup) {
+      throw const AppException(
+        'There is already a pending request with this student.',
+      );
+    }
+    _requests.add(
+      _Req(
+        id: _id(),
+        from: me.id,
+        to: toProfileId,
+        message: msg,
+        status: RequestStatus.pending,
+        createdAt: DateTime.now(),
+        teamId: teamId,
+      ),
+    );
   }
 
   _Req _pending(String id) {
@@ -231,14 +280,18 @@ class FakeRepository implements Repository {
     await _delay();
     final me = _requireMe();
     final r = _pending(id);
-    if (r.to != me.id) throw const AppException('Only the receiver can accept this request.');
+    if (r.to != me.id) {
+      throw const AppException('Only the receiver can accept this request.');
+    }
 
     _Team? team;
     String joinerId = r.from;
     if (r.teamId != null) {
       team = _teams.where((t) => t.id == r.teamId).firstOrNull;
       // Invitation: the sender is already in that team, so I (receiver) join.
-      if (team != null && team.members.any((m) => m.profileId == r.from)) joinerId = me.id;
+      if (team != null && team.members.any((m) => m.profileId == r.from)) {
+        joinerId = me.id;
+      }
     }
     team ??= _myPrimaryTeam(me.id);
     if (team == null) {
@@ -269,7 +322,9 @@ class FakeRepository implements Repository {
     await _delay();
     final me = _requireMe();
     final r = _pending(id);
-    if (r.to != me.id) throw const AppException('Only the receiver can reject this request.');
+    if (r.to != me.id) {
+      throw const AppException('Only the receiver can reject this request.');
+    }
     r.status = RequestStatus.rejected;
   }
 
@@ -278,32 +333,38 @@ class FakeRepository implements Repository {
     await _delay();
     final me = _requireMe();
     final r = _pending(id);
-    if (r.from != me.id) throw const AppException('Only the sender can cancel this request.');
+    if (r.from != me.id) {
+      throw const AppException('Only the sender can cancel this request.');
+    }
     r.status = RequestStatus.cancelled;
   }
 
   // ---------------- teams & projects ----------------
   _Team? _myPrimaryTeam(String profileId) =>
       _teams.where((t) => t.ownerId == profileId).firstOrNull ??
-      _teams.reversed.where((t) => t.members.any((m) => m.profileId == profileId)).firstOrNull;
+      _teams.reversed
+          .where((t) => t.members.any((m) => m.profileId == profileId))
+          .firstOrNull;
 
   Team _toTeamModel(_Team t, String myProfileId) => Team(
-        id: t.id,
-        title: t.title,
-        description: t.description,
-        projectType: t.projectType,
-        openRoles: List.of(t.rolesNeeded),
-        requiredSkills: List.of(t.requiredSkills),
-        domainTags: List.of(t.domainTags),
-        iAmOwner: t.ownerId == myProfileId,
-        members: t.members
-            .map((m) => TeamMember(
-                  profile: _p(m.profileId).copyWith(isMe: m.profileId == myProfileId),
-                  role: m.role,
-                  isOwner: m.profileId == t.ownerId,
-                ))
-            .toList(),
-      );
+    id: t.id,
+    title: t.title,
+    description: t.description,
+    projectType: t.projectType,
+    openRoles: List.of(t.rolesNeeded),
+    requiredSkills: List.of(t.requiredSkills),
+    domainTags: List.of(t.domainTags),
+    iAmOwner: t.ownerId == myProfileId,
+    members: t.members
+        .map(
+          (m) => TeamMember(
+            profile: _p(m.profileId).copyWith(isMe: m.profileId == myProfileId),
+            role: m.role,
+            isOwner: m.profileId == t.ownerId,
+          ),
+        )
+        .toList(),
+  );
 
   @override
   Future<Team?> fetchMyTeam(String myProfileId) async {
@@ -316,7 +377,11 @@ class FakeRepository implements Repository {
   Future<List<Team>> fetchMyTeams(String myProfileId) async {
     await _delay();
     return _teams
-        .where((t) => t.ownerId == myProfileId || t.members.any((m) => m.profileId == myProfileId))
+        .where(
+          (t) =>
+              t.ownerId == myProfileId ||
+              t.members.any((m) => m.profileId == myProfileId),
+        )
         .map((t) => _toTeamModel(t, myProfileId))
         .toList();
   }
@@ -325,10 +390,12 @@ class FakeRepository implements Repository {
   Future<List<Team>> fetchOpenTeams(String myProfileId) async {
     await _delay();
     return _teams
-        .where((t) =>
-            t.ownerId != myProfileId &&
-            !t.members.any((m) => m.profileId == myProfileId) &&
-            (t.rolesNeeded.isNotEmpty || t.requiredSkills.isNotEmpty))
+        .where(
+          (t) =>
+              t.ownerId != myProfileId &&
+              !t.members.any((m) => m.profileId == myProfileId) &&
+              (t.rolesNeeded.isNotEmpty || t.requiredSkills.isNotEmpty),
+        )
         .map((t) => _toTeamModel(t, myProfileId))
         .toList();
   }
@@ -356,7 +423,9 @@ class FakeRepository implements Repository {
       projectType: projectType,
       rolesNeeded: List.of(rolesNeeded),
       requiredSkills: impliedSkills,
-      domainTags: domainTags.isNotEmpty ? List.of(domainTags) : List.of(me.interests),
+      domainTags: domainTags.isNotEmpty
+          ? List.of(domainTags)
+          : List.of(me.interests),
       members: [_Member(me.id, 'Owner')],
     );
     _teams.insert(0, created);
@@ -378,7 +447,11 @@ class FakeRepository implements Repository {
     final idx = _teams.indexWhere((t) => t.id == teamId);
     if (idx < 0) throw const AppException('Project not found.');
     final old = _teams[idx];
-    if (old.ownerId != me.id) throw const AppException('Only the project owner can edit project details.');
+    if (old.ownerId != me.id) {
+      throw const AppException(
+        'Only the project owner can edit project details.',
+      );
+    }
     final updated = _Team(
       id: old.id,
       ownerId: old.ownerId,
@@ -400,10 +473,20 @@ class FakeRepository implements Repository {
     final me = _requireMe();
     final t = _teams.where((t) => t.id == teamId).firstOrNull;
     if (t == null) throw const AppException('Project not found.');
-    if (t.ownerId != me.id) throw const AppException('Only the project owner can remove members.');
-    if (memberProfileId == me.id) throw const AppException('Use Disband Project to remove yourself as owner.');
-    final m = t.members.where((x) => x.profileId == memberProfileId).firstOrNull;
-    if (m == null) throw const AppException('Member not found in this project.');
+    if (t.ownerId != me.id) {
+      throw const AppException('Only the project owner can remove members.');
+    }
+    if (memberProfileId == me.id) {
+      throw const AppException(
+        'Use Disband Project to remove yourself as owner.',
+      );
+    }
+    final m = t.members
+        .where((x) => x.profileId == memberProfileId)
+        .firstOrNull;
+    if (m == null) {
+      throw const AppException('Member not found in this project.');
+    }
     t.members.remove(m);
     if (kRoles.contains(m.role) && !t.rolesNeeded.contains(m.role)) {
       t.rolesNeeded.add(m.role);
@@ -417,7 +500,9 @@ class FakeRepository implements Repository {
     final t = _teams.where((t) => t.id == teamId).firstOrNull;
     if (t == null) throw const AppException('Team not found.');
     final m = t.members.where((m) => m.profileId == me.id).firstOrNull;
-    if (m == null) throw const AppException('You are not a member of this team.');
+    if (m == null) {
+      throw const AppException('You are not a member of this team.');
+    }
     if (t.ownerId == me.id) {
       _teams.remove(t); // owner leaving disbands the team
     } else {
